@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-10",
+ "generated": "2026-11-15",
  "rule": "Keep a term only if (a) the owner introduced it, (b) it is a plain English description of what it does, or (c) it is the standard PoE1/PoE2 term used in the same meaning. Everything else is purged (renamed plainly, or removed with its mechanic if that mechanic was invented and does nothing). 'Spirit' and 'blood' were named by the owner as made up (2026-11-08).",
  "terms": [
   {
@@ -822,7 +822,7 @@
     "arpg:the ARPG/Assets/ARPG/Resources/Art/LivingBodies/Expansion/glutton-demon/imported-source.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Art/LivingBodies/Expansion/lion/imported-source.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Art/LivingBodies/Expansion/wild-boar/imported-source.json (1)",
-    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-c4ddaf2fe6c0e3e599c9/Sources/assembly.json (1)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-3ba087c18193c7943723/Sources/assembly.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/settlement/bake-086a2a6db65cea79c794/Sources/assembly.json (1)"
    ],
    "context": "Actual original diffuse and articulated source surfaces inspected in native rendered idle, locomotion, contact, recoil and death samples, at",
@@ -2414,9 +2414,9 @@
    ],
    "count": {
     "wizard": 12,
-    "arpg": 64
+    "arpg": 63
    },
-   "total": 76,
+   "total": 75,
    "kinds": [
     "doc",
     "game",
@@ -2430,8 +2430,8 @@
     "wizard:tools/geometric_skilltree/README.md (3)",
     "arpg:the ARPG/Assets/ARPG/Resources/Wizard/model.js.txt (3)",
     "wizard:tools/geometric_skilltree/assets/jewels.js (2)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgSkillTreePane.cs (2)",
-    "arpg:the ARPG/Assets/ARPG/Resources/Wizard/jewels.js.txt (2)"
+    "arpg:the ARPG/Assets/ARPG/Resources/Wizard/jewels.js.txt (2)",
+    "wizard:tools/spellforge/index.html (1)"
    ],
    "context": "Allocated small passives in radius also grant +8 Armour",
    "origin": "poe",
@@ -2809,7 +2809,7 @@
     "wizard:tools/rpg_inventory/core/ASSET-BRIEF.md (1)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Core/ActionPresentation.cs (1)"
    ],
-   "context": "Strike all around you. Always staggers and knocks back nearby enemies; leaders resist.",
+   "context": "Strike all around you. Always staggers nearby enemies; leaders resist.",
    "origin": "plain",
    "verdict": "keep",
    "after": null,
@@ -3213,14 +3213,14 @@
    ],
    "count": {
     "wizard": 22,
-    "arpg": 6
+    "arpg": 7
    },
-   "total": 28,
+   "total": 29,
    "kinds": [
     "doc",
     "game"
    ],
-   "fileCount": 24,
+   "fileCount": 25,
    "files": [
     "wizard:docs/MODULE_CAPABILITY_AUDIT.md (2)",
     "wizard:tools/rpg_inventory/core/expansion_ready/held-after-bronze-age.tsv (2)",
@@ -4107,29 +4107,6 @@
    "note": null
   },
   {
-   "term": "applies",
-   "surfaces": [
-    "Applies"
-   ],
-   "count": {
-    "wizard": 0,
-    "arpg": 1
-   },
-   "total": 1,
-   "kinds": [
-    "game"
-   ],
-   "fileCount": 1,
-   "files": [
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgSkillTreePane.cs (1)"
-   ],
-   "context": "Applies to your character when allocated.",
-   "origin": "plain",
-   "verdict": "keep",
-   "after": null,
-   "note": null
-  },
-  {
    "term": "apply",
    "surfaces": [
     "Apply"
@@ -4676,15 +4653,15 @@
    ],
    "count": {
     "wizard": 16,
-    "arpg": 13
+    "arpg": 14
    },
-   "total": 29,
+   "total": 30,
    "kinds": [
     "doc",
     "game",
     "label"
    ],
-   "fileCount": 11,
+   "fileCount": 12,
    "files": [
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgZoneMap.cs (7)",
     "wizard:tools/spellforge/index.html (4)",
@@ -5661,7 +5638,7 @@
    ],
    "fileCount": 9,
    "files": [
-    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-c4ddaf2fe6c0e3e599c9/provenance.json (2)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-3ba087c18193c7943723/provenance.json (2)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/depths/bake-27edd7372f6b329685df/provenance.json (2)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/dungeon-01/bake-f67c784e9b886de89e24/provenance.json (2)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/dungeon-02/bake-c81eeb4631e1b88e3483/provenance.json (2)",
@@ -6203,6 +6180,29 @@
    "note": null
   },
   {
+   "term": "attribution",
+   "surfaces": [
+    "Attribution"
+   ],
+   "count": {
+    "wizard": 0,
+    "arpg": 2
+   },
+   "total": 2,
+   "kinds": [
+    "game"
+   ],
+   "fileCount": 1,
+   "files": [
+    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (2)"
+   ],
+   "context": "\"Old Road\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses",
+   "origin": "plain",
+   "verdict": "keep",
+   "after": null,
+   "note": null
+  },
+  {
    "term": "audio",
    "surfaces": [
     "Audio"
@@ -6683,16 +6683,15 @@
    ],
    "count": {
     "wizard": 1,
-    "arpg": 1
+    "arpg": 0
    },
-   "total": 2,
+   "total": 1,
    "kinds": [
     "label"
    ],
-   "fileCount": 2,
+   "fileCount": 1,
    "files": [
-    "wizard:tools/geometric_skilltree/index.html (1)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgSkillTreePane.cs (1)"
+    "wizard:tools/geometric_skilltree/index.html (1)"
    ],
    "context": "Available",
    "origin": "plain",
@@ -8856,18 +8855,17 @@
    ],
    "count": {
     "wizard": 4,
-    "arpg": 3
+    "arpg": 2
    },
-   "total": 7,
+   "total": 6,
    "kinds": [
     "game"
    ],
-   "fileCount": 4,
+   "fileCount": 3,
    "files": [
     "wizard:tools/spellforge/index.html (2)",
     "wizard:tools/spellforge/catalog.json (2)",
-    "arpg:the ARPG/Assets/ARPG/Resources/VFX/spellforge-catalog.json (2)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgSkillTreePane.cs (1)"
+    "arpg:the ARPG/Assets/ARPG/Resources/VFX/spellforge-catalog.json (2)"
    ],
    "context": "The freeze front runs from the rim to the centre as a noise threshold. Behind it, radial needle frost and dendrites come from the crack chan",
    "origin": "plain",
@@ -8925,31 +8923,6 @@
     "wizard:tools/rpg_inventory/core/expansion_ready/auxiliary.tsv (1)"
    ],
    "context": "- **Rite-focus** (mana caster): Bone Idol-Cudgel · Copper Hand Bell · Bronze Pronged Sceptre · Jade Idol-Staff · Meteoric iron Spell Rod",
-   "origin": "plain",
-   "verdict": "keep",
-   "after": null,
-   "note": null
-  },
-  {
-   "term": "belongings",
-   "surfaces": [
-    "Belongings"
-   ],
-   "count": {
-    "wizard": 0,
-    "arpg": 3
-   },
-   "total": 3,
-   "kinds": [
-    "game"
-   ],
-   "fileCount": 3,
-   "files": [
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHud.cs (1)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgStartingZones.cs (1)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgZoneMap.cs (1)"
-   ],
-   "context": "Your belongings wait at the entrance of the starting field. Open the act map and choose Belongings recovery with your next character.",
    "origin": "plain",
    "verdict": "keep",
    "after": null,
@@ -10629,6 +10602,29 @@
    "note": "real place, collection, person, product or artefact type named in research docs (2026-11-09 review)"
   },
   {
+   "term": "bmaczero",
+   "surfaces": [
+    "BMacZero"
+   ],
+   "count": {
+    "wizard": 0,
+    "arpg": 1
+   },
+   "total": 1,
+   "kinds": [
+    "label"
+   ],
+   "fileCount": 1,
+   "files": [
+    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (1)"
+   ],
+   "context": "BMacZero",
+   "origin": "unreviewed",
+   "verdict": "review",
+   "after": null,
+   "note": null
+  },
+  {
    "term": "boar",
    "surfaces": [
     "Boar",
@@ -10931,9 +10927,9 @@
    ],
    "count": {
     "wizard": 58,
-    "arpg": 8
+    "arpg": 11
    },
-   "total": 66,
+   "total": 69,
    "kinds": [
     "doc",
     "game"
@@ -10944,10 +10940,10 @@
     "wizard:tools/rpg_inventory/core/vesselforge.js (9)",
     "wizard:tools/rpg_inventory/core/verdigris-combat.js (8)",
     "wizard:tools/rpg_inventory/index.html (7)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Core/Vessels.cs (7)",
     "wizard:tools/rpg_inventory/DESIGN.md (6)",
     "wizard:docs/CRAFTING-PROVISIONAL.md (4)",
-    "wizard:tools/rpg_inventory/core/README.md (4)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Core/Vessels.cs (4)"
+    "wizard:tools/rpg_inventory/core/README.md (4)"
    ],
    "context": "bond",
    "origin": "owner",
@@ -10994,9 +10990,9 @@
    ],
    "count": {
     "wizard": 108,
-    "arpg": 103
+    "arpg": 104
    },
-   "total": 211,
+   "total": 212,
    "kinds": [
     "doc",
     "game",
@@ -11637,21 +11633,23 @@
    ],
    "count": {
     "wizard": 12,
-    "arpg": 0
+    "arpg": 1
    },
-   "total": 12,
+   "total": 13,
    "kinds": [
-    "doc"
+    "doc",
+    "label"
    ],
-   "fileCount": 5,
+   "fileCount": 6,
    "files": [
     "wizard:tools/rpg_inventory/core/expansion_ready/weapons.tsv (4)",
     "wizard:tools/rpg_inventory/core/targets-600.tsv (4)",
     "wizard:tools/rpg_inventory/core/expansion_ready/held-after-bronze-age.tsv (2)",
     "wizard:tools/rpg_inventory/core/INVENTORY-FOOTPRINTS.md (1)",
-    "wizard:tools/rpg_inventory/core/expansion_ready/weapons-notes.md (1)"
+    "wizard:tools/rpg_inventory/core/expansion_ready/weapons-notes.md (1)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Core/Itemization.cs (1)"
    ],
-   "context": "| Bow | 2x4 | 2x3 for a genuinely compact short or composite bow | tall portrait |",
+   "context": "Elm Bow",
    "origin": "poe",
    "verdict": "keep",
    "after": null,
@@ -11986,15 +11984,15 @@
    ],
    "count": {
     "wizard": 65,
-    "arpg": 6
+    "arpg": 4
    },
-   "total": 71,
+   "total": 69,
    "kinds": [
     "doc",
     "game",
     "label"
    ],
-   "fileCount": 15,
+   "fileCount": 13,
    "files": [
     "wizard:tools/rpg_inventory/index.html (15)",
     "wizard:tools/rpg_inventory/README.md (11)",
@@ -12650,9 +12648,9 @@
    ],
    "count": {
     "wizard": 554,
-    "arpg": 24
+    "arpg": 25
    },
-   "total": 578,
+   "total": 579,
    "kinds": [
     "doc",
     "game",
@@ -13781,17 +13779,20 @@
    ],
    "count": {
     "wizard": 12,
-    "arpg": 0
+    "arpg": 2
    },
-   "total": 12,
+   "total": 14,
    "kinds": [
     "doc",
-    "game"
+    "game",
+    "label"
    ],
-   "fileCount": 2,
+   "fileCount": 4,
    "files": [
     "wizard:tools/rpg_inventory/core/item-types-by-skill-zone.json (8)",
-    "wizard:docs/ITEM-TYPES-BY-SKILL-ZONE.md (4)"
+    "wizard:docs/ITEM-TYPES-BY-SKILL-ZONE.md (4)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgProceduralWorld.cs (1)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ExplorationEnvironment.cs (1)"
    ],
    "context": "War-leader with insignia and the ritual standard-bearer: Narmer Palette standard-bearers (c. 3100 BC), Nahal Mishmar copper standards and ma",
    "origin": "plain",
@@ -13903,20 +13904,22 @@
    "term": "by",
    "surfaces": [
     "by",
-    "BY"
+    "BY",
+    "By"
    ],
    "count": {
     "wizard": 3,
-    "arpg": 5
+    "arpg": 9
    },
-   "total": 8,
+   "total": 12,
    "kinds": [
     "doc",
     "game",
     "label"
    ],
-   "fileCount": 5,
+   "fileCount": 6,
    "files": [
+    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (4)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Core/ArpgModel.cs (3)",
     "wizard:tools/rpg_inventory/skill-zone-items.html (2)",
     "wizard:tools/rpg_inventory/core/ASSET-BRIEF.md (1)",
@@ -14506,17 +14509,19 @@
    ],
    "count": {
     "wizard": 0,
-    "arpg": 1
+    "arpg": 3
    },
-   "total": 1,
+   "total": 3,
    "kinds": [
+    "game",
     "label"
    ],
-   "fileCount": 1,
+   "fileCount": 2,
    "files": [
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgMenu.cs (2)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgWorld.cs (1)"
    ],
-   "context": "ARPG Camera",
+   "context": "Camera shake: on",
    "origin": "plain",
    "verdict": "keep",
    "after": null,
@@ -14748,16 +14753,16 @@
     "game",
     "label"
    ],
-   "fileCount": 12,
+   "fileCount": 13,
    "files": [
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgExploration.cs (4)",
     "wizard:tools/gui_framekit/game/tree.js (3)",
     "wizard:tools/geometric_skilltree/assets/tree-data.js (2)",
     "wizard:tools/geometric_skilltree/scripts/author-tree.mjs (2)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgGame.cs (2)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgStartingZones.cs (2)",
     "arpg:the ARPG/Assets/ARPG/Resources/Wizard/tree-data.js.txt (2)",
-    "wizard:tools/gui_framekit/game/world.js (1)"
+    "wizard:tools/gui_framekit/game/world.js (1)",
+    "wizard:tools/geometric_skilltree/NORTH-STAR.md (1)"
    ],
    "context": "Hits Cannot Be Evaded",
    "origin": "plain",
@@ -15766,16 +15771,16 @@
    ],
    "count": {
     "wizard": 2,
-    "arpg": 39
+    "arpg": 109
    },
-   "total": 41,
+   "total": 111,
    "kinds": [
     "doc",
     "game"
    ],
    "fileCount": 7,
    "files": [
-    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (35)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (105)",
     "wizard:tools/arcane_lattice/index.html (1)",
     "wizard:docs/visual/FRAMEPACK_RESEARCH.md (1)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Core/ArcaneLattice.cs (1)",
@@ -18303,17 +18308,18 @@
    ],
    "count": {
     "wizard": 2,
-    "arpg": 31
+    "arpg": 33
    },
-   "total": 33,
+   "total": 35,
    "kinds": [
     "doc",
     "game",
     "label"
    ],
-   "fileCount": 7,
+   "fileCount": 8,
    "files": [
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgGeneratedArchitecture.cs (27)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (2)",
     "wizard:tools/cartographer/core/mapgen.js (1)",
     "wizard:tools/cartographer/README.md (1)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgProceduralWorld.cs (1)",
@@ -18661,17 +18667,18 @@
    ],
    "count": {
     "wizard": 17,
-    "arpg": 3
+    "arpg": 9
    },
-   "total": 20,
+   "total": 26,
    "kinds": [
     "doc",
     "game"
    ],
-   "fileCount": 7,
+   "fileCount": 9,
    "files": [
     "wizard:docs/ITEM-TYPES-BY-SKILL-ZONE.md (7)",
     "wizard:tools/rpg_inventory/core/item-types-by-skill-zone.json (6)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Art/World-v2/Environment/period-house-mesh.json (5)",
     "wizard:tools/rpg_inventory/core/targets-600.tsv (2)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Core/ExplorationBiomes.cs (2)",
     "wizard:tools/rpg_inventory/core/expansion_ready/auxiliary.tsv (1)",
@@ -18852,9 +18859,9 @@
    ],
    "count": {
     "wizard": 18,
-    "arpg": 7
+    "arpg": 6
    },
-   "total": 25,
+   "total": 24,
    "kinds": [
     "doc",
     "game"
@@ -18862,8 +18869,8 @@
    "fileCount": 9,
    "files": [
     "wizard:tools/geometric_skilltree/index.html (7)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgSkillTreePane.cs (6)",
     "wizard:tools/geometric_skilltree/README.md (5)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgSkillTreePane.cs (5)",
     "wizard:tools/pixel_sandbox/index.html (2)",
     "wizard:tools/cartographer/atelier.js (1)",
     "wizard:tools/slerp/index.html (1)",
@@ -20154,20 +20161,22 @@
    ],
    "count": {
     "wizard": 4,
-    "arpg": 0
+    "arpg": 2
    },
-   "total": 4,
+   "total": 6,
    "kinds": [
-    "doc"
+    "doc",
+    "game"
    ],
-   "fileCount": 4,
+   "fileCount": 5,
    "files": [
+    "arpg:the ARPG/Assets/ARPG/Resources/Art/World-v2/Environment/period-house-mesh.json (2)",
     "wizard:tools/rpg_inventory/core/expansion_ready/auxiliary-notes.md (1)",
     "wizard:tools/rpg_inventory/core/expansion_ready/auxiliary.tsv (1)",
     "wizard:tools/rpg_inventory/core/expansion_ready/held-after-bronze-age.tsv (1)",
     "wizard:tools/rpg_inventory/core/targets-600.tsv (1)"
    ],
-   "context": "T2-T5 now use direct ancient evidence: Middle Kingdom head-carried baskets, a New Kingdom model yoke with two pendular bags, the Roman sarci",
+   "context": "Column base stone",
    "origin": "plain",
    "verdict": "keep",
    "after": null,
@@ -20412,17 +20421,19 @@
    ],
    "count": {
     "wizard": 0,
-    "arpg": 1
+    "arpg": 3
    },
-   "total": 1,
+   "total": 3,
    "kinds": [
+    "game",
     "label"
    ],
-   "fileCount": 1,
+   "fileCount": 2,
    "files": [
+    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (2)",
     "arpg:the ARPG/Assets/ARPG/Resources/Fonts/CC0.txt (1)"
    ],
-   "context": "Commons",
+   "context": "\"Old Road\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses",
    "origin": "plain",
    "verdict": "keep",
    "after": null,
@@ -21370,7 +21381,7 @@
    "fileCount": 4,
    "files": [
     "wizard:tools/cartographer/atelier.js (2)",
-    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-c4ddaf2fe6c0e3e599c9/Sources/assembly.json (1)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-3ba087c18193c7943723/Sources/assembly.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/depths/bake-27edd7372f6b329685df/Sources/assembly.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/settlement/bake-086a2a6db65cea79c794/Sources/assembly.json (1)"
    ],
@@ -21965,7 +21976,7 @@
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHomeWorld.cs (1)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgProceduralWorld.cs (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer/expedition.js.txt (1)",
-    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-c4ddaf2fe6c0e3e599c9/Sources/assembly.json (1)"
+    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-3ba087c18193c7943723/Sources/assembly.json (1)"
    ],
    "context": "Continuous woodland, worn trails, uneven ridgelines and sheltered clearings.",
    "origin": "plain",
@@ -22696,14 +22707,15 @@
    ],
    "count": {
     "wizard": 1,
-    "arpg": 5
+    "arpg": 9
    },
-   "total": 6,
+   "total": 10,
    "kinds": [
     "game"
    ],
-   "fileCount": 3,
+   "fileCount": 4,
    "files": [
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgCornerMap.cs (4)",
     "arpg:the ARPG/Assets/ARPG/Resources/Art/World-v2/Environment/house-mesh.json (4)",
     "wizard:tools/gui_framekit/index.html (1)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHomeWorld.cs (1)"
@@ -23924,18 +23936,20 @@
    ],
    "count": {
     "wizard": 4,
-    "arpg": 5
+    "arpg": 7
    },
-   "total": 9,
+   "total": 11,
    "kinds": [
     "doc",
+    "game",
     "label"
    ],
-   "fileCount": 5,
+   "fileCount": 6,
    "files": [
     "wizard:tools/arcane_lattice/index.html (3)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Core/ArcaneLattice.cs (2)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Core/SpellRules.cs (2)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (2)",
     "wizard:tools/arcane_lattice/README.md (1)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgLatticePane.cs (1)"
    ],
@@ -25966,15 +25980,15 @@
    ],
    "count": {
     "wizard": 1,
-    "arpg": 40
+    "arpg": 107
    },
-   "total": 41,
+   "total": 108,
    "kinds": [
     "game"
    ],
    "fileCount": 3,
    "files": [
-    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (39)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (106)",
     "wizard:tools/arcane_lattice/index.html (1)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Core/ArcaneLattice.cs (1)"
    ],
@@ -26397,21 +26411,20 @@
    ],
    "count": {
     "wizard": 7,
-    "arpg": 1
+    "arpg": 0
    },
-   "total": 8,
+   "total": 7,
    "kinds": [
     "doc",
     "game"
    ],
-   "fileCount": 6,
+   "fileCount": 5,
    "files": [
     "wizard:tools/rpg_inventory/core/playground.html (3)",
     "wizard:tools/rpg_inventory/index.html (1)",
     "wizard:tools/rpg_inventory/core/verdigris-combat.js (1)",
     "wizard:tools/rpg_inventory/core/vesselforge.js (1)",
-    "wizard:tools/rpg_inventory/README.md (1)",
-    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-c4ddaf2fe6c0e3e599c9/provenance.json (1)"
+    "wizard:tools/rpg_inventory/README.md (1)"
    ],
    "context": "deed",
    "origin": "plain",
@@ -27485,15 +27498,15 @@
    ],
    "count": {
     "wizard": 2,
-    "arpg": 6
+    "arpg": 7
    },
-   "total": 8,
+   "total": 9,
    "kinds": [
     "doc",
     "game",
     "label"
    ],
-   "fileCount": 7,
+   "fileCount": 8,
    "files": [
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ExplorationLandforms.SourcedRockContinuations.cs (2)",
     "wizard:tools/cartographer/core/mapgen.js (1)",
@@ -27501,6 +27514,7 @@
     "arpg:the ARPG/Assets/ARPG/Scripts/Core/EndlessDungeon.cs (1)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Core/ExplorationAtlas.cs (1)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ExplorationLandforms.SourcedRocks.cs (1)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer/mapgen.js.txt (1)"
    ],
    "context": "Desert",
@@ -29835,18 +29849,19 @@
    ],
    "count": {
     "wizard": 3,
-    "arpg": 8
+    "arpg": 13
    },
-   "total": 11,
+   "total": 16,
    "kinds": [
     "doc",
     "game",
     "label"
    ],
-   "fileCount": 6,
+   "fileCount": 7,
    "files": [
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHomeWorld.cs (4)",
     "arpg:the ARPG/Assets/ARPG/Resources/Art/World-v2/Environment/house-mesh.json (4)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHomeWorld.cs (3)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Art/World-v2/Environment/period-house-mesh.json (4)",
     "wizard:tools/spellforge/index.html (1)",
     "wizard:tools/spellforge/catalog.json (1)",
     "wizard:tools/cartographer/RESEARCH.md (1)",
@@ -30555,6 +30570,29 @@
     "arpg:the ARPG/Assets/ARPG/Resources/VFX/aura-lab.json (1)"
    ],
    "context": "Dread wisps",
+   "origin": "plain",
+   "verdict": "keep",
+   "after": null,
+   "note": null
+  },
+  {
+   "term": "dressed",
+   "surfaces": [
+    "Dressed"
+   ],
+   "count": {
+    "wizard": 0,
+    "arpg": 3
+   },
+   "total": 3,
+   "kinds": [
+    "game"
+   ],
+   "fileCount": 1,
+   "files": [
+    "arpg:the ARPG/Assets/ARPG/Resources/Art/World-v2/Environment/period-house-mesh.json (3)"
+   ],
+   "context": "Dressed stone",
    "origin": "plain",
    "verdict": "keep",
    "after": null,
@@ -32670,6 +32708,29 @@
     "wizard:tools/wizard_orbs/src/template.html (1)"
    ],
    "context": "Drink Elixir +40% W",
+   "origin": "plain",
+   "verdict": "keep",
+   "after": null,
+   "note": null
+  },
+  {
+   "term": "elm",
+   "surfaces": [
+    "Elm"
+   ],
+   "count": {
+    "wizard": 0,
+    "arpg": 1
+   },
+   "total": 1,
+   "kinds": [
+    "label"
+   ],
+   "fileCount": 1,
+   "files": [
+    "arpg:the ARPG/Assets/ARPG/Scripts/Core/Itemization.cs (1)"
+   ],
+   "context": "Elm Bow",
    "origin": "plain",
    "verdict": "keep",
    "after": null,
@@ -35315,18 +35376,19 @@
    ],
    "count": {
     "wizard": 9,
-    "arpg": 6
+    "arpg": 8
    },
-   "total": 15,
+   "total": 17,
    "kinds": [
     "game",
     "label"
    ],
-   "fileCount": 5,
+   "fileCount": 6,
    "files": [
     "wizard:tools/spellforge/index.html (6)",
     "wizard:tools/spellforge/catalog.json (3)",
     "arpg:the ARPG/Assets/ARPG/Resources/VFX/spellforge-catalog.json (3)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgExplorationWorld.cs (2)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgProceduralWorld.cs (2)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgExitGlow.cs (1)"
    ],
@@ -35750,9 +35812,9 @@
    ],
    "count": {
     "wizard": 7,
-    "arpg": 14
+    "arpg": 13
    },
-   "total": 21,
+   "total": 20,
    "kinds": [
     "doc",
     "game",
@@ -35764,9 +35826,9 @@
     "wizard:tools/spellforge/index.html (4)",
     "arpg:the ARPG/Assets/ARPG/Resources/VFX/spellforge-catalog.json (3)",
     "wizard:tools/spellforge/catalog.json (2)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Core/ArpgModel.cs (2)",
     "arpg:the ARPG/Assets/ARPG/Resources/VFX/aura-lab.json (2)",
     "wizard:tools/spellforge/README.md (1)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Core/ArpgModel.cs (1)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Core/SpellCombat.cs (1)"
    ],
    "context": "Explosion",
@@ -37771,15 +37833,15 @@
    ],
    "count": {
     "wizard": 0,
-    "arpg": 27
+    "arpg": 97
    },
-   "total": 27,
+   "total": 97,
    "kinds": [
     "game"
    ],
    "fileCount": 1,
    "files": [
-    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (27)"
+    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (97)"
    ],
    "context": "resample 44.1 kHz; DC removal; 5 ms boundary fades; FFmpeg native Vorbis q5",
    "origin": "technical",
@@ -37868,24 +37930,24 @@
    ],
    "count": {
     "wizard": 22,
-    "arpg": 7
+    "arpg": 9
    },
-   "total": 29,
+   "total": 31,
    "kinds": [
     "doc",
     "game",
     "label"
    ],
-   "fileCount": 9,
+   "fileCount": 10,
    "files": [
     "wizard:tools/spellforge/index.html (8)",
     "wizard:tools/spellforge/catalog.json (7)",
     "arpg:the ARPG/Assets/ARPG/Resources/VFX/spellforge-catalog.json (7)",
     "wizard:docs/visual/FRAMEPACK_RESEARCH.md (2)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Art/World-v2/Environment/period-house-mesh.json (2)",
     "wizard:tools/rp_account_creator/index.html (1)",
     "wizard:docs/visual/OWNER_INPUT_CORRECTION_001.md (1)",
-    "wizard:tools/cartographer/README.md (1)",
-    "wizard:tools/mason/README.md (1)"
+    "wizard:tools/cartographer/README.md (1)"
    ],
    "context": "Field Rat",
    "origin": "plain",
@@ -38633,6 +38695,29 @@
    "note": null
   },
   {
+   "term": "fired",
+   "surfaces": [
+    "Fired"
+   ],
+   "count": {
+    "wizard": 0,
+    "arpg": 1
+   },
+   "total": 1,
+   "kinds": [
+    "game"
+   ],
+   "fileCount": 1,
+   "files": [
+    "arpg:the ARPG/Assets/ARPG/Resources/Art/World-v2/Environment/period-house-mesh.json (1)"
+   ],
+   "context": "Fired clay",
+   "origin": "plain",
+   "verdict": "keep",
+   "after": null,
+   "note": null
+  },
+  {
    "term": "fireflies",
    "surfaces": [
     "Fireflies"
@@ -38949,21 +39034,20 @@
    ],
    "count": {
     "wizard": 2,
-    "arpg": 3
+    "arpg": 2
    },
-   "total": 5,
+   "total": 4,
    "kinds": [
     "doc",
     "game"
    ],
-   "fileCount": 4,
+   "fileCount": 3,
    "files": [
     "wizard:tools/rpg_inventory/README.md (2)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgInventoryPane.cs (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/generated-rooms/bake-b53df9d2f136b1834dd6/Sources/assembly.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/generated-rooms/bake-b53df9d2f136b1834dd6/Sources/tileset.json (1)"
    ],
-   "context": "Fixed recipe modifier",
+   "context": "Fixed existing source-derived room and straight-corridor catalog; architectural kinds only. No new art or per-generated-seed mesh build.",
    "origin": "plain",
    "verdict": "keep",
    "after": null,
@@ -40311,16 +40395,17 @@
    ],
    "count": {
     "wizard": 0,
-    "arpg": 45
+    "arpg": 47
    },
-   "total": 45,
+   "total": 47,
    "kinds": [
     "game",
     "label"
    ],
-   "fileCount": 2,
+   "fileCount": 3,
    "files": [
     "arpg:the ARPG/Assets/ARPG/Resources/Art/World-v2/Environment/house-mesh.json (44)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Art/World-v2/Environment/period-house-mesh.json (2)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHomeWorld.cs (1)"
    ],
    "context": "Footing",
@@ -43453,7 +43538,7 @@
    ],
    "fileCount": 3,
    "files": [
-    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-c4ddaf2fe6c0e3e599c9/Sources/assembly.json (1)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-3ba087c18193c7943723/Sources/assembly.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/depths/bake-27edd7372f6b329685df/Sources/assembly.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/settlement/bake-086a2a6db65cea79c794/Sources/assembly.json (1)"
    ],
@@ -43516,7 +43601,7 @@
     "wizard:tools/geometric_skilltree/NORTH-STAR.md (1)",
     "wizard:tools/geometric_skilltree/README.md (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Art/Lighting/manifest.json (1)",
-    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-c4ddaf2fe6c0e3e599c9/Sources/assembly.json (1)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-3ba087c18193c7943723/Sources/assembly.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/depths/bake-27edd7372f6b329685df/Sources/assembly.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/settlement/bake-086a2a6db65cea79c794/Sources/assembly.json (1)"
    ],
@@ -43769,16 +43854,16 @@
    ],
    "count": {
     "wizard": 0,
-    "arpg": 7
+    "arpg": 6
    },
-   "total": 7,
+   "total": 6,
    "kinds": [
     "label"
    ],
    "fileCount": 3,
    "files": [
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgSpellEffects.cs (4)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Core/ArpgModel.cs (2)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Core/ArpgModel.cs (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/VFX/aura-lab.json (1)"
    ],
    "context": "Gib Explosion",
@@ -47054,19 +47139,20 @@
    ],
    "count": {
     "wizard": 5,
-    "arpg": 0
+    "arpg": 1
    },
-   "total": 5,
+   "total": 6,
    "kinds": [
     "doc",
     "label"
    ],
-   "fileCount": 4,
+   "fileCount": 5,
    "files": [
     "wizard:tools/rpg_inventory/core/post-calib-wave2-taxonomy.js (2)",
     "wizard:tools/rpg_inventory/core/BASE-DESIGN.md (1)",
     "wizard:tools/rpg_inventory/core/expansion_ready/post-calib-wave2-approved.tsv (1)",
-    "wizard:tools/rpg_inventory/core/targets.tsv (1)"
+    "wizard:tools/rpg_inventory/core/targets.tsv (1)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Core/Itemization.cs (1)"
    ],
    "context": "Barbed Bone Harpoon Head On Lashed Wooden Shaft",
    "origin": "plain",
@@ -49265,9 +49351,9 @@
    ],
    "count": {
     "wizard": 5,
-    "arpg": 7
+    "arpg": 8
    },
-   "total": 12,
+   "total": 13,
    "kinds": [
     "game",
     "label"
@@ -49276,12 +49362,12 @@
    "files": [
     "wizard:tools/verdigris_splash/app.js (2)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgExploration.cs (2)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgZoneMap.cs (2)",
     "wizard:tools/spellforge/index.html (1)",
     "wizard:tools/verdigris_splash/index.html (1)",
     "wizard:tools/spellforge/catalog.json (1)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgExplorationTransitions.cs (1)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgSkillTreePane.cs (1)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgStartingZones.cs (1)"
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgSkillTreePane.cs (1)"
    ],
    "context": "Home light",
    "origin": "plain",
@@ -49727,17 +49813,17 @@
    ],
    "count": {
     "wizard": 10,
-    "arpg": 45
+    "arpg": 47
    },
-   "total": 55,
+   "total": 57,
    "kinds": [
     "game",
     "label"
    ],
    "fileCount": 18,
    "files": [
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHomeWorld.cs (11)",
     "wizard:tools/rp_account_creator/index.html (9)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHomeWorld.cs (9)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHud.cs (6)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/HouseSave.cs (6)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Core/ArpgModel.cs (5)",
@@ -50421,14 +50507,15 @@
    ],
    "count": {
     "wizard": 2,
-    "arpg": 1
+    "arpg": 4
    },
-   "total": 3,
+   "total": 6,
    "kinds": [
     "game"
    ],
-   "fileCount": 3,
+   "fileCount": 4,
    "files": [
+    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (3)",
     "wizard:tools/spellforge/index.html (1)",
     "wizard:tools/spellforge/catalog.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/VFX/spellforge-catalog.json (1)"
@@ -50876,14 +50963,13 @@
    ],
    "count": {
     "wizard": 81,
-    "arpg": 2
+    "arpg": 0
    },
-   "total": 83,
+   "total": 81,
    "kinds": [
-    "doc",
-    "game"
+    "doc"
    ],
-   "fileCount": 19,
+   "fileCount": 18,
    "files": [
     "wizard:tools/rpg_inventory/core/LOADOUT-EXTRACTION.md (26)",
     "wizard:tools/rpg_inventory/AGENTS.md (12)",
@@ -50894,7 +50980,7 @@
     "wizard:docs/visual/OWNER_INPUT_CORRECTION_001.md (2)",
     "wizard:tools/mason/README.md (2)"
    ],
-   "context": "If you refund this passive",
+   "context": "A brief like \"DEX/INT helmet\" asks the image model to invent a look for a stat pair, and it fills the gap with fantasy defaults. Instead, ea",
    "origin": "plain",
    "verdict": "keep",
    "after": null,
@@ -53295,21 +53381,22 @@
    ],
    "count": {
     "wizard": 3,
-    "arpg": 5
+    "arpg": 7
    },
-   "total": 8,
+   "total": 10,
    "kinds": [
     "doc",
     "game"
    ],
-   "fileCount": 7,
+   "fileCount": 8,
    "files": [
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHomeWorld.cs (2)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgInteriorDressing.cs (2)",
     "wizard:tools/spellforge/index.html (1)",
     "wizard:tools/spellforge/catalog.json (1)",
     "wizard:tools/rpg_inventory/core/RUNBOOK.md (1)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHomeWorld.cs (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Art/World-v2/Environment/house-mesh.json (1)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Art/World-v2/Environment/period-house-mesh.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/VFX/spellforge-catalog.json (1)"
    ],
    "context": "One masked translucent quad with the rift SDF baked to a texture and a width parameter driven by a timeline curve. Interior parallax is a Bu",
@@ -54462,21 +54549,23 @@
    ],
    "count": {
     "wizard": 8,
-    "arpg": 0
+    "arpg": 1
    },
-   "total": 8,
+   "total": 9,
    "kinds": [
     "doc",
-    "game"
+    "game",
+    "label"
    ],
-   "fileCount": 6,
+   "fileCount": 7,
    "files": [
     "wizard:tools/rpg_inventory/core/post-calib-wave2-taxonomy.js (2)",
     "wizard:tools/rpg_inventory/core/item-types-by-skill-zone.json (2)",
     "wizard:docs/ITEM-TYPES-BY-SKILL-ZONE.md (1)",
     "wizard:tools/rpg_inventory/core/expansion_ready/post-calib-wave2-approved.tsv (1)",
     "wizard:tools/rpg_inventory/core/expansion_ready/weapons.tsv (1)",
-    "wizard:tools/rpg_inventory/core/targets-600.tsv (1)"
+    "wizard:tools/rpg_inventory/core/targets-600.tsv (1)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Core/Itemization.cs (1)"
    ],
    "context": "Slim Javelin, Bronze Leaf Head, Wire-wrapped Socket",
    "origin": "plain",
@@ -55044,6 +55133,29 @@
    "note": "real place, collection, person, product or artefact type named in research docs (2026-11-09 review)"
   },
   {
+   "term": "julien",
+   "surfaces": [
+    "Julien"
+   ],
+   "count": {
+    "wizard": 0,
+    "arpg": 1
+   },
+   "total": 1,
+   "kinds": [
+    "label"
+   ],
+   "fileCount": 1,
+   "files": [
+    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (1)"
+   ],
+   "context": "Julien Matthey",
+   "origin": "plain",
+   "verdict": "keep",
+   "after": null,
+   "note": null
+  },
+  {
    "term": "july",
    "surfaces": [
     "July"
@@ -55466,16 +55578,16 @@
    ],
    "count": {
     "wizard": 0,
-    "arpg": 30
+    "arpg": 64
    },
-   "total": 30,
+   "total": 64,
    "kinds": [
     "game",
     "label"
    ],
    "fileCount": 1,
    "files": [
-    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (30)"
+    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (64)"
    ],
    "context": "Kenney",
    "origin": "real-world",
@@ -55578,6 +55690,30 @@
     "arpg:the ARPG/Assets/ARPG/Resources/VFX/spellforge-catalog.json (1)"
    ],
    "context": "Keratin",
+   "origin": "plain",
+   "verdict": "keep",
+   "after": null,
+   "note": null
+  },
+  {
+   "term": "kevin",
+   "surfaces": [
+    "Kevin"
+   ],
+   "count": {
+    "wizard": 0,
+    "arpg": 4
+   },
+   "total": 4,
+   "kinds": [
+    "game",
+    "label"
+   ],
+   "fileCount": 1,
+   "files": [
+    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (4)"
+   ],
+   "context": "Kevin MacLeod",
    "origin": "plain",
    "verdict": "keep",
    "after": null,
@@ -57292,7 +57428,7 @@
    "files": [
     "wizard:tools/cartographer/atelier.js (1)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgLandscapeSurroundings.cs (1)",
-    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-c4ddaf2fe6c0e3e599c9/Sources/assembly.json (1)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-3ba087c18193c7943723/Sources/assembly.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/depths/bake-27edd7372f6b329685df/Sources/assembly.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/settlement/bake-086a2a6db65cea79c794/Sources/assembly.json (1)"
    ],
@@ -58788,19 +58924,44 @@
    ],
    "count": {
     "wizard": 3,
-    "arpg": 1
+    "arpg": 3
    },
-   "total": 4,
+   "total": 6,
    "kinds": [
     "doc",
+    "game",
     "label"
    ],
-   "fileCount": 2,
+   "fileCount": 3,
    "files": [
     "wizard:README.md (3)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (2)",
     "arpg:the ARPG/Assets/ARPG/Resources/Fonts/CC0.txt (1)"
    ],
-   "context": "License",
+   "context": "\"Old Road\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses",
+   "origin": "plain",
+   "verdict": "keep",
+   "after": null,
+   "note": null
+  },
+  {
+   "term": "licensed",
+   "surfaces": [
+    "Licensed"
+   ],
+   "count": {
+    "wizard": 0,
+    "arpg": 2
+   },
+   "total": 2,
+   "kinds": [
+    "game"
+   ],
+   "fileCount": 1,
+   "files": [
+    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (2)"
+   ],
+   "context": "\"Old Road\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses",
    "origin": "plain",
    "verdict": "keep",
    "after": null,
@@ -61234,22 +61395,21 @@
    ],
    "count": {
     "wizard": 16,
-    "arpg": 1
+    "arpg": 0
    },
-   "total": 17,
+   "total": 16,
    "kinds": [
     "doc",
     "game",
     "label"
    ],
-   "fileCount": 6,
+   "fileCount": 5,
    "files": [
     "wizard:tools/rpg_inventory/README.md (6)",
     "wizard:docs/CRAFTING-PROVISIONAL.md (4)",
     "wizard:tools/rpg_inventory/core/README.md (3)",
     "wizard:tools/rpg_inventory/core/vesselforge.js (2)",
-    "wizard:tools/rpg_inventory/DESIGN.md (1)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgInventoryPane.cs (1)"
+    "wizard:tools/rpg_inventory/DESIGN.md (1)"
    ],
    "context": "Magic",
    "origin": "poe",
@@ -62875,6 +63035,29 @@
    "note": null
   },
   {
+   "term": "matthey",
+   "surfaces": [
+    "Matthey"
+   ],
+   "count": {
+    "wizard": 0,
+    "arpg": 1
+   },
+   "total": 1,
+   "kinds": [
+    "label"
+   ],
+   "fileCount": 1,
+   "files": [
+    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (1)"
+   ],
+   "context": "Julien Matthey",
+   "origin": "unreviewed",
+   "verdict": "review",
+   "after": null,
+   "note": null
+  },
+  {
    "term": "mature",
    "surfaces": [
     "Mature"
@@ -63732,7 +63915,7 @@
    ],
    "fileCount": 9,
    "files": [
-    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-c4ddaf2fe6c0e3e599c9/provenance.json (1)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-3ba087c18193c7943723/provenance.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/depths/bake-27edd7372f6b329685df/provenance.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/dungeon-01/bake-f67c784e9b886de89e24/provenance.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/dungeon-02/bake-c81eeb4631e1b88e3483/provenance.json (1)",
@@ -68584,15 +68767,15 @@
    ],
    "count": {
     "wizard": 14,
-    "arpg": 3
+    "arpg": 2
    },
-   "total": 17,
+   "total": 16,
    "kinds": [
     "doc",
     "game",
     "label"
    ],
-   "fileCount": 12,
+   "fileCount": 11,
    "files": [
     "wizard:tools/rpg_inventory/README.md (3)",
     "wizard:docs/CRAFTING-PROVISIONAL.md (2)",
@@ -68811,10 +68994,10 @@
     "wizard:tools/rpg_inventory/AGENTS.md (5)",
     "wizard:tools/rpg_inventory/core/ASSET-BRIEF.md (5)",
     "wizard:tools/geometric_skilltree/index.html (3)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgSkillTreePane.cs (3)",
     "wizard:tools/rpg_inventory/index.html (2)",
     "wizard:tools/gui_framekit/game/world.js (2)",
-    "wizard:tools/rpg_inventory/docs/CASE-STUDY.md (2)"
+    "wizard:tools/rpg_inventory/docs/CASE-STUDY.md (2)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Core/ActionPresentation.cs (2)"
    ],
    "context": "Not enough skill points for the path to ${target.name} (needs ${cost}, you have ${this.points.skill}).",
    "origin": "plain",
@@ -68966,23 +69149,23 @@
    ],
    "count": {
     "wizard": 14,
-    "arpg": 11
+    "arpg": 9
    },
-   "total": 25,
+   "total": 23,
    "kinds": [
     "doc",
     "game"
    ],
-   "fileCount": 14,
+   "fileCount": 13,
    "files": [
     "wizard:tools/spellforge/index.html (4)",
     "wizard:tools/spellforge/catalog.json (3)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgSession.cs (3)",
     "arpg:the ARPG/Assets/ARPG/Resources/VFX/spellforge-catalog.json (3)",
     "wizard:tools/geometric_skilltree/NORTH-STAR.md (2)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHud.cs (2)",
     "wizard:tools/geometric_skilltree/index.html (1)",
-    "wizard:docs/CRAFTING-PROVISIONAL.md (1)"
+    "wizard:docs/CRAFTING-PROVISIONAL.md (1)",
+    "wizard:tools/cartographer/README.md (1)"
    ],
    "context": "Nothing in your supply pack spoils or leaks",
    "origin": "plain",
@@ -69929,18 +70112,19 @@
    ],
    "count": {
     "wizard": 4,
-    "arpg": 0
+    "arpg": 1
    },
-   "total": 4,
+   "total": 5,
    "kinds": [
     "doc",
     "game"
    ],
-   "fileCount": 3,
+   "fileCount": 4,
    "files": [
     "wizard:tools/rpg_inventory/core/item-types-by-skill-zone.json (2)",
     "wizard:tools/rpg_inventory/core/verdigris-combat.js (1)",
-    "wizard:docs/ITEM-TYPES-BY-SKILL-ZONE.md (1)"
+    "wizard:docs/ITEM-TYPES-BY-SKILL-ZONE.md (1)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (1)"
    ],
    "context": "Old Grudge — ward hardens against the next blow (+${grudgeWard}% Ward).",
    "origin": "plain",
@@ -70253,15 +70437,15 @@
    ],
    "count": {
     "wizard": 43,
-    "arpg": 4
+    "arpg": 3
    },
-   "total": 47,
+   "total": 46,
    "kinds": [
     "doc",
     "game",
     "label"
    ],
-   "fileCount": 31,
+   "fileCount": 30,
    "files": [
     "wizard:docs/ITEM-TYPES-BY-SKILL-ZONE.md (7)",
     "wizard:tools/spellforge/index.html (5)",
@@ -72285,15 +72469,16 @@
    ],
    "count": {
     "wizard": 0,
-    "arpg": 1
+    "arpg": 2
    },
-   "total": 1,
+   "total": 2,
    "kinds": [
     "game"
    ],
-   "fileCount": 1,
+   "fileCount": 2,
    "files": [
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/VertexAnimationLayout.cs (1)"
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/VertexAnimationLayout.cs (1)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Art/World-v2/Environment/period-house-mesh.json (1)"
    ],
    "context": "Packed vertex animation exceeds 8192 rows",
    "origin": "plain",
@@ -73571,15 +73756,15 @@
    ],
    "count": {
     "wizard": 38,
-    "arpg": 6
+    "arpg": 5
    },
-   "total": 44,
+   "total": 43,
    "kinds": [
     "doc",
     "game",
     "label"
    ],
-   "fileCount": 24,
+   "fileCount": 23,
    "files": [
     "wizard:tools/rpg_inventory/core/REFERENCE-NOTES.md (13)",
     "wizard:tools/cartographer/README.md (3)",
@@ -76919,18 +77104,20 @@
    ],
    "count": {
     "wizard": 7,
-    "arpg": 2
+    "arpg": 6
    },
-   "total": 9,
+   "total": 13,
    "kinds": [
     "game",
     "label"
    ],
-   "fileCount": 4,
+   "fileCount": 6,
    "files": [
     "wizard:tools/spellforge/index.html (3)",
     "wizard:tools/gui_framekit/game/world.js (2)",
     "wizard:tools/spellforge/catalog.json (2)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgTownPortal.cs (2)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgZoneMap.cs (2)",
     "arpg:the ARPG/Assets/ARPG/Resources/VFX/spellforge-catalog.json (2)"
    ],
    "context": "Fire Portal",
@@ -80414,15 +80601,15 @@
    ],
    "count": {
     "wizard": 26,
-    "arpg": 14
+    "arpg": 13
    },
-   "total": 40,
+   "total": 39,
    "kinds": [
     "doc",
     "game",
     "label"
    ],
-   "fileCount": 13,
+   "fileCount": 12,
    "files": [
     "wizard:tools/rpg_inventory/core/ANCIENT-EQUIPMENT-TAXONOMY.md (15)",
     "wizard:tools/geometric_skilltree/assets/tree-data.js (5)",
@@ -80446,15 +80633,15 @@
    ],
    "count": {
     "wizard": 21,
-    "arpg": 6
+    "arpg": 5
    },
-   "total": 27,
+   "total": 26,
    "kinds": [
     "doc",
     "game",
     "label"
    ],
-   "fileCount": 10,
+   "fileCount": 9,
    "files": [
     "wizard:tools/rpg_inventory/README.md (7)",
     "wizard:tools/rpg_inventory/core/vesselforge.js (4)",
@@ -81371,7 +81558,7 @@
    ],
    "fileCount": 3,
    "files": [
-    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-c4ddaf2fe6c0e3e599c9/Sources/assembly.json (1)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-3ba087c18193c7943723/Sources/assembly.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/depths/bake-27edd7372f6b329685df/Sources/assembly.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/settlement/bake-086a2a6db65cea79c794/Sources/assembly.json (1)"
    ],
@@ -81658,17 +81845,18 @@
    ],
    "count": {
     "wizard": 0,
-    "arpg": 2
+    "arpg": 3
    },
-   "total": 2,
+   "total": 3,
    "kinds": [
     "game",
     "label"
    ],
-   "fileCount": 2,
+   "fileCount": 3,
    "files": [
     "arpg:the ARPG/Assets/ARPG/Scripts/Core/ActionRules.cs (1)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Core/SpellCombat.cs (1)"
+    "arpg:the ARPG/Assets/ARPG/Scripts/Core/SpellCombat.cs (1)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHud.cs (1)"
    ],
    "context": "Recovering ·",
    "origin": "plain",
@@ -82067,24 +82255,24 @@
    ],
    "count": {
     "wizard": 36,
-    "arpg": 4
+    "arpg": 6
    },
-   "total": 40,
+   "total": 42,
    "kinds": [
     "doc",
     "game",
     "label"
    ],
-   "fileCount": 13,
+   "fileCount": 14,
    "files": [
     "wizard:tools/rpg_inventory/core/item-types-by-skill-zone.json (14)",
     "wizard:docs/ITEM-TYPES-BY-SKILL-ZONE.md (11)",
     "wizard:tools/rpg_inventory/core/expansion_ready/held-after-bronze-age.tsv (3)",
     "wizard:tools/rpg_inventory/AGENTS.md (2)",
     "wizard:tools/rpg_inventory/core/targets-600.tsv (2)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHomeWorld.cs (2)",
     "wizard:tools/rpg_inventory/core/ASSET-BRIEF.md (1)",
-    "wizard:tools/rpg_inventory/core/expansion_ready/auxiliary.tsv (1)",
-    "wizard:tools/rpg_inventory/core/expansion_ready/offhands.tsv (1)"
+    "wizard:tools/rpg_inventory/core/expansion_ready/auxiliary.tsv (1)"
    ],
    "context": "Reed Buckler",
    "origin": "plain",
@@ -83951,21 +84139,21 @@
    ],
    "count": {
     "wizard": 0,
-    "arpg": 5
+    "arpg": 6
    },
-   "total": 5,
+   "total": 6,
    "kinds": [
     "game",
     "label"
    ],
    "fileCount": 4,
    "files": [
-    "arpg:the ARPG/Assets/ARPG/Scripts/Core/ActionPresentation.cs (2)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Core/ActionPresentation.cs (3)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgActionBar.cs (1)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgFlaskSlot.cs (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Fonts/Alegreya-OFL.txt (1)"
    ],
-   "context": "Reserved for flasks and remedies. Not in this build.",
+   "context": "Reserved for a class skill. Not in this build.",
    "origin": "plain",
    "verdict": "keep",
    "after": null,
@@ -84406,6 +84594,29 @@
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgCombatHordeHud.cs (1)"
    ],
    "context": "Restart",
+   "origin": "plain",
+   "verdict": "keep",
+   "after": null,
+   "note": null
+  },
+  {
+   "term": "restarts",
+   "surfaces": [
+    "Restarts"
+   ],
+   "count": {
+    "wizard": 0,
+    "arpg": 3
+   },
+   "total": 3,
+   "kinds": [
+    "game"
+   ],
+   "fileCount": 1,
+   "files": [
+    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (3)"
+   ],
+   "context": "resample 44.1 kHz; 20 Hz high-pass; 0.3 s fade in, 2.5 s fade out; gain 0.9053 (toward RMS 0.125, peak kept under 0.9); FFmpeg native Vorbis",
    "origin": "plain",
    "verdict": "keep",
    "after": null,
@@ -84861,19 +85072,19 @@
    ],
    "count": {
     "wizard": 7,
-    "arpg": 8
+    "arpg": 6
    },
-   "total": 15,
+   "total": 13,
    "kinds": [
     "game",
     "label"
    ],
    "fileCount": 9,
    "files": [
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHudFrameKit.cs (4)",
     "wizard:tools/gui_framekit/game/world.js (2)",
     "wizard:tools/spellforge/index.html (2)",
     "wizard:tools/verdigris_splash/index.html (2)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHudFrameKit.cs (2)",
     "wizard:tools/arcane_lattice/index.html (1)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Core/StartingZones.cs (1)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgExploration.cs (1)",
@@ -86497,15 +86708,15 @@
    ],
    "count": {
     "wizard": 0,
-    "arpg": 4
+    "arpg": 7
    },
-   "total": 4,
+   "total": 7,
    "kinds": [
     "game"
    ],
    "fileCount": 1,
    "files": [
-    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (4)"
+    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (7)"
    ],
    "context": "original text-to-music seed 261002; unchanged protected caption, 60s, 8 steps, Thinking/CoT off; MPS/native MLX DiT+VAE; generator default -",
    "origin": "technical",
@@ -86568,20 +86779,22 @@
    ],
    "count": {
     "wizard": 4,
-    "arpg": 0
+    "arpg": 2
    },
-   "total": 4,
+   "total": 6,
    "kinds": [
-    "doc"
+    "doc",
+    "game"
    ],
-   "fileCount": 4,
+   "fileCount": 5,
    "files": [
+    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (2)",
     "wizard:tools/rpg_inventory/AGENTS.md (1)",
     "wizard:tools/rpg_inventory/core/ASSET-BRIEF.md (1)",
     "wizard:tools/rpg_inventory/core/LOADOUT-EXTRACTION.md (1)",
     "wizard:tools/rpg_inventory/core/STYLE-EXPERIMENTS.md (1)"
    ],
-   "context": "Blue is not a shared faction signal: Northern, Cedar, and Silk Road production",
+   "context": "incompetech-2026-11-14/Old Road.mp3",
    "origin": "plain",
    "verdict": "keep",
    "after": null,
@@ -87089,17 +87302,18 @@
    ],
    "count": {
     "wizard": 0,
-    "arpg": 43
+    "arpg": 54
    },
-   "total": 43,
+   "total": 54,
    "kinds": [
     "game",
     "label"
    ],
-   "fileCount": 2,
+   "fileCount": 3,
    "files": [
     "arpg:the ARPG/Assets/ARPG/Resources/Art/World-v2/Environment/house-mesh.json (40)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHomeWorld.cs (3)"
+    "arpg:the ARPG/Assets/ARPG/Resources/Art/World-v2/Environment/period-house-mesh.json (9)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHomeWorld.cs (5)"
    ],
    "context": "Roof",
    "origin": "plain",
@@ -87391,23 +87605,23 @@
    ],
    "count": {
     "wizard": 15,
-    "arpg": 0
+    "arpg": 9
    },
-   "total": 15,
+   "total": 24,
    "kinds": [
     "doc",
     "game"
    ],
-   "fileCount": 8,
+   "fileCount": 9,
    "files": [
+    "arpg:the ARPG/Assets/ARPG/Resources/Art/World-v2/Environment/period-house-mesh.json (9)",
     "wizard:tools/rpg_inventory/core/expansion_ready/offhands.tsv (3)",
     "wizard:tools/rpg_inventory/core/targets-600.tsv (3)",
     "wizard:tools/rpg_inventory/core/post-calib-wave2-taxonomy.js (2)",
     "wizard:tools/rpg_inventory/core/BASE-DESIGN.md (2)",
     "wizard:tools/rpg_inventory/core/expansion_ready/held-after-bronze-age.tsv (2)",
     "wizard:tools/rpg_inventory/post-calib-wave2-review.html (1)",
-    "wizard:tools/rpg_inventory/core/expansion_ready/post-calib-wave2-approved.tsv (1)",
-    "wizard:tools/rpg_inventory/core/targets.tsv (1)"
+    "wizard:tools/rpg_inventory/core/expansion_ready/post-calib-wave2-approved.tsv (1)"
    ],
    "context": "Hide-faced Round Shield, Laced Wood Rim",
    "origin": "plain",
@@ -88137,16 +88351,18 @@
    ],
    "count": {
     "wizard": 2,
-    "arpg": 1
+    "arpg": 2
    },
-   "total": 3,
+   "total": 4,
    "kinds": [
-    "game"
+    "game",
+    "label"
    ],
-   "fileCount": 3,
+   "fileCount": 4,
    "files": [
     "wizard:tools/spellforge/index.html (1)",
     "wizard:tools/spellforge/catalog.json (1)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgActionBar.cs (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/VFX/spellforge-catalog.json (1)"
    ],
    "context": "Safe ring",
@@ -90829,9 +91045,9 @@
    ],
    "count": {
     "wizard": 6,
-    "arpg": 4
+    "arpg": 3
    },
-   "total": 10,
+   "total": 9,
    "kinds": [
     "game",
     "label"
@@ -90839,12 +91055,12 @@
    "fileCount": 8,
    "files": [
     "wizard:tools/gui_framekit/index.html (2)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgSkillTreePane.cs (2)",
     "wizard:tools/geometric_skilltree/index.html (1)",
     "wizard:tools/gui_framekit/game/index.html (1)",
     "wizard:tools/spellforge/index.html (1)",
     "wizard:tools/spellforge/catalog.json (1)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgExploration.cs (1)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgSkillTreePane.cs (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/VFX/spellforge-catalog.json (1)"
    ],
    "context": "Selected Passive",
@@ -94409,15 +94625,15 @@
    ],
    "count": {
     "wizard": 12,
-    "arpg": 4
+    "arpg": 5
    },
-   "total": 16,
+   "total": 17,
    "kinds": [
     "doc",
     "game",
     "label"
    ],
-   "fileCount": 12,
+   "fileCount": 13,
    "files": [
     "wizard:tools/rpg_inventory/skill-zone-items.html (4)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgSkillTreePane.cs (2)",
@@ -96084,17 +96300,18 @@
    ],
    "count": {
     "wizard": 4,
-    "arpg": 0
+    "arpg": 2
    },
-   "total": 4,
+   "total": 6,
    "kinds": [
     "game",
     "label"
    ],
-   "fileCount": 2,
+   "fileCount": 3,
    "files": [
     "wizard:tools/rpg_inventory/index.html (2)",
-    "wizard:tools/gui_framekit/game/world.js (2)"
+    "wizard:tools/gui_framekit/game/world.js (2)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgInventoryPane.cs (2)"
    ],
    "context": "Sold ${displayItemName(item)} for ${price}g.",
    "origin": "plain",
@@ -96171,7 +96388,7 @@
     "wizard:tools/spellforge/index.html (1)",
     "wizard:tools/spellforge/catalog.json (1)",
     "arpg:the ARPG/Assets/ARPG/Scripts/Core/ActionPresentation.cs (1)",
-    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-c4ddaf2fe6c0e3e599c9/Sources/assembly.json (1)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-3ba087c18193c7943723/Sources/assembly.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/depths/bake-27edd7372f6b329685df/Sources/assembly.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/settlement/bake-086a2a6db65cea79c794/Sources/assembly.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/VFX/spellforge-catalog.json (1)"
@@ -96653,7 +96870,7 @@
     "wizard:tools/spellforge/index.html (1)",
     "wizard:tools/rpg_inventory/DESIGN.md (1)",
     "wizard:tools/rpg_inventory/core/PIXEL-PROMPTS.md (1)",
-    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-c4ddaf2fe6c0e3e599c9/provenance.json (1)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-3ba087c18193c7943723/provenance.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/depths/bake-27edd7372f6b329685df/provenance.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/dungeon-01/bake-f67c784e9b886de89e24/provenance.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/dungeon-02/bake-c81eeb4631e1b88e3483/provenance.json (1)"
@@ -98442,6 +98659,29 @@
    "note": null
   },
   {
+   "term": "spring",
+   "surfaces": [
+    "Spring"
+   ],
+   "count": {
+    "wizard": 0,
+    "arpg": 2
+   },
+   "total": 2,
+   "kinds": [
+    "label"
+   ],
+   "fileCount": 1,
+   "files": [
+    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (2)"
+   ],
+   "context": "Spring Spring",
+   "origin": "plain",
+   "verdict": "keep",
+   "after": null,
+   "note": null
+  },
+  {
    "term": "sprint",
    "surfaces": [
     "Sprint"
@@ -99392,11 +99632,12 @@
     "game",
     "label"
    ],
-   "fileCount": 3,
+   "fileCount": 4,
    "files": [
     "wizard:tools/gui_framekit/game/index.html (2)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHud.cs (2)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Core/ZoneInstances.cs (1)"
+    "arpg:the ARPG/Assets/ARPG/Scripts/Core/ZoneInstances.cs (1)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHud.cs (1)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgZoneMap.cs (1)"
    ],
    "context": "Stash",
    "origin": "owner",
@@ -100303,19 +100544,17 @@
    ],
    "count": {
     "wizard": 1,
-    "arpg": 1
+    "arpg": 0
    },
-   "total": 2,
+   "total": 1,
    "kinds": [
-    "doc",
-    "label"
+    "doc"
    ],
-   "fileCount": 2,
+   "fileCount": 1,
    "files": [
-    "wizard:docs/ANNOTATION.md (1)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHud.cs (1)"
+    "wizard:docs/ANNOTATION.md (1)"
    ],
-   "context": "Store",
+   "context": "| Layer | Store | May change authored tree-data.js? |",
    "origin": "plain",
    "verdict": "keep",
    "after": null,
@@ -103260,19 +103499,21 @@
    ],
    "count": {
     "wizard": 4,
-    "arpg": 0
+    "arpg": 1
    },
-   "total": 4,
+   "total": 5,
    "kinds": [
     "doc",
-    "game"
+    "game",
+    "label"
    ],
-   "fileCount": 4,
+   "fileCount": 5,
    "files": [
     "wizard:tools/wizard_orbs/index.html (1)",
     "wizard:tools/wizard_orbs/src/template.html (1)",
     "wizard:docs/ITEM-TYPES-BY-SKILL-ZONE.md (1)",
-    "wizard:tools/wizard_orbs/README.md (1)"
+    "wizard:tools/wizard_orbs/README.md (1)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Core/ArpgModel.cs (1)"
    ],
    "context": "Take Hit −15% 1",
    "origin": "plain",
@@ -104589,7 +104830,7 @@
    ],
    "fileCount": 9,
    "files": [
-    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-c4ddaf2fe6c0e3e599c9/provenance.json (1)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-3ba087c18193c7943723/provenance.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/depths/bake-27edd7372f6b329685df/provenance.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/dungeon-01/bake-f67c784e9b886de89e24/provenance.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/dungeon-02/bake-c81eeb4631e1b88e3483/provenance.json (1)",
@@ -104635,16 +104876,16 @@
    ],
    "count": {
     "wizard": 30,
-    "arpg": 34
+    "arpg": 35
    },
-   "total": 64,
+   "total": 65,
    "kinds": [
     "doc",
     "game"
    ],
    "fileCount": 22,
    "files": [
-    "arpg:the ARPG/Assets/ARPG/Scripts/Core/ArpgModel.cs (9)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Core/ArpgModel.cs (10)",
     "wizard:tools/spellforge/index.html (7)",
     "wizard:tools/spellforge/catalog.json (7)",
     "arpg:the ARPG/Assets/ARPG/Resources/VFX/spellforge-catalog.json (7)",
@@ -104668,15 +104909,15 @@
    ],
    "count": {
     "wizard": 1519,
-    "arpg": 539
+    "arpg": 542
    },
-   "total": 2058,
+   "total": 2061,
    "kinds": [
     "doc",
     "game",
     "label"
    ],
-   "fileCount": 102,
+   "fileCount": 104,
    "files": [
     "wizard:tools/spellforge/index.html (502)",
     "wizard:tools/spellforge/catalog.json (489)",
@@ -104700,14 +104941,14 @@
    ],
    "count": {
     "wizard": 13,
-    "arpg": 5
+    "arpg": 6
    },
-   "total": 18,
+   "total": 19,
    "kinds": [
     "doc",
     "game"
    ],
-   "fileCount": 11,
+   "fileCount": 12,
    "files": [
     "wizard:tools/spellforge/index.html (3)",
     "wizard:tools/spellforge/catalog.json (3)",
@@ -105086,14 +105327,14 @@
    ],
    "count": {
     "wizard": 130,
-    "arpg": 20
+    "arpg": 21
    },
-   "total": 150,
+   "total": 151,
    "kinds": [
     "doc",
     "game"
    ],
-   "fileCount": 66,
+   "fileCount": 67,
    "files": [
     "wizard:tools/geometric_skilltree/NORTH-STAR.md (14)",
     "wizard:tools/rpg_inventory/core/ASSET-BRIEF.md (9)",
@@ -105452,15 +105693,15 @@
    ],
    "count": {
     "wizard": 22,
-    "arpg": 2
+    "arpg": 4
    },
-   "total": 24,
+   "total": 26,
    "kinds": [
     "doc",
     "game",
     "label"
    ],
-   "fileCount": 10,
+   "fileCount": 12,
    "files": [
     "wizard:tools/rpg_inventory/core/item-types-by-skill-zone.json (10)",
     "wizard:docs/ITEM-TYPES-BY-SKILL-ZONE.md (5)",
@@ -105717,14 +105958,14 @@
    ],
    "count": {
     "wizard": 39,
-    "arpg": 6
+    "arpg": 5
    },
-   "total": 45,
+   "total": 44,
    "kinds": [
     "doc",
     "label"
    ],
-   "fileCount": 11,
+   "fileCount": 10,
    "files": [
     "wizard:tools/rpg_inventory/AGENTS.md (10)",
     "wizard:tools/rpg_inventory/core/ASSET-BRIEF.md (9)",
@@ -106255,18 +106496,18 @@
    ],
    "count": {
     "wizard": 24,
-    "arpg": 9
+    "arpg": 12
    },
-   "total": 33,
+   "total": 36,
    "kinds": [
     "doc",
     "game",
     "label"
    ],
-   "fileCount": 22,
+   "fileCount": 23,
    "files": [
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgZoneMap.cs (6)",
     "wizard:tools/rpg_inventory/core/post-calib-wave2-taxonomy.js (4)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgZoneMap.cs (4)",
     "wizard:tools/geometric_skilltree/assets/jewels.js (2)",
     "wizard:tools/rp_account_creator/index.html (2)",
     "wizard:tools/pixelart/README.md (2)",
@@ -107184,14 +107425,16 @@
    ],
    "count": {
     "wizard": 1,
-    "arpg": 0
+    "arpg": 7
    },
-   "total": 1,
+   "total": 8,
    "kinds": [
     "game"
    ],
-   "fileCount": 1,
+   "fileCount": 3,
    "files": [
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgTownPortal.cs (5)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHudFrameKit.cs (2)",
     "wizard:tools/gui_framekit/game/index.html (1)"
    ],
    "context": "Town demo",
@@ -107285,16 +107528,17 @@
    ],
    "count": {
     "wizard": 3,
-    "arpg": 0
+    "arpg": 2
    },
-   "total": 3,
+   "total": 5,
    "kinds": [
     "game",
     "label"
    ],
-   "fileCount": 2,
+   "fileCount": 3,
    "files": [
     "wizard:tools/gui_framekit/game/world.js (2)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHud.cs (2)",
     "wizard:tools/gui_framekit/game/index.html (1)"
    ],
    "context": "Trade",
@@ -107862,15 +108106,15 @@
    ],
    "count": {
     "wizard": 8,
-    "arpg": 3
+    "arpg": 4
    },
-   "total": 11,
+   "total": 12,
    "kinds": [
     "doc",
     "game",
     "label"
    ],
-   "fileCount": 9,
+   "fileCount": 10,
    "files": [
     "wizard:tools/rpg_inventory/core/post-calib-wave2-taxonomy.js (2)",
     "wizard:tools/geometric_skilltree/NORTH-STAR.md (2)",
@@ -108345,23 +108589,23 @@
    ],
    "count": {
     "wizard": 18,
-    "arpg": 3
+    "arpg": 1
    },
-   "total": 21,
+   "total": 19,
    "kinds": [
     "doc",
     "game"
    ],
-   "fileCount": 16,
+   "fileCount": 15,
    "files": [
     "wizard:tools/rpg_inventory/core/GENERATION-PLAN.md (3)",
     "wizard:tools/rpg_inventory/DESIGN.md (2)",
     "wizard:tools/rpg_inventory/core/ASSET-BRIEF.md (2)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHud.cs (2)",
     "wizard:tools/geometric_skilltree/index.html (1)",
     "wizard:tools/rpg_inventory/index.html (1)",
     "wizard:tools/rpg_inventory/core/vesselforge.js (1)",
-    "wizard:tools/rpg_inventory/core/ANCIENT-EQUIPMENT-TAXONOMY.md (1)"
+    "wizard:tools/rpg_inventory/core/ANCIENT-EQUIPMENT-TAXONOMY.md (1)",
+    "wizard:tools/rpg_inventory/core/BASE-DESIGN.md (1)"
    ],
    "context": "trophies",
    "origin": "plain",
@@ -108377,14 +108621,14 @@
    ],
    "count": {
     "wizard": 31,
-    "arpg": 8
+    "arpg": 6
    },
-   "total": 39,
+   "total": 37,
    "kinds": [
     "doc",
     "game"
    ],
-   "fileCount": 17,
+   "fileCount": 16,
    "files": [
     "wizard:tools/rpg_inventory/core/vesselforge.js (5)",
     "wizard:tools/rpg_inventory/index.html (4)",
@@ -109641,7 +109885,7 @@
    ],
    "fileCount": 5,
    "files": [
-    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-c4ddaf2fe6c0e3e599c9/Sources/assembly.json (2)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-3ba087c18193c7943723/Sources/assembly.json (2)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/settlement/bake-086a2a6db65cea79c794/Sources/assembly.json (2)",
     "wizard:tools/geometric_skilltree/assets/jewels.js (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Wizard/jewels.js.txt (1)",
@@ -113719,15 +113963,15 @@
    ],
    "count": {
     "wizard": 0,
-    "arpg": 29
+    "arpg": 99
    },
-   "total": 29,
+   "total": 99,
    "kinds": [
     "game"
    ],
    "fileCount": 1,
    "files": [
-    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (29)"
+    "arpg:the ARPG/Assets/ARPG/Resources/Audio/Expansion/manifest.json (99)"
    ],
    "context": "resample 44.1 kHz; DC removal; 5 ms boundary fades; FFmpeg native Vorbis q5",
    "origin": "technical",
@@ -114205,23 +114449,23 @@
    ],
    "count": {
     "wizard": 26,
-    "arpg": 32
+    "arpg": 38
    },
-   "total": 58,
+   "total": 64,
    "kinds": [
     "game",
     "label"
    ],
-   "fileCount": 10,
+   "fileCount": 11,
    "files": [
     "wizard:tools/spellforge/index.html (16)",
     "arpg:the ARPG/Assets/ARPG/Resources/VFX/spellforge-catalog.json (11)",
     "wizard:tools/spellforge/catalog.json (10)",
     "arpg:the ARPG/Assets/ARPG/Resources/Art/World-v2/Environment/house-mesh.json (7)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHomeWorld.cs (4)",
+    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgHomeWorld.cs (5)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Art/World-v2/Environment/period-house-mesh.json (5)",
     "arpg:the ARPG/Assets/ARPG/Resources/VFX/aura-lab.json (4)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Core/SpellRules.cs (2)",
-    "arpg:the ARPG/Assets/ARPG/Scripts/Runtime/ArpgSpellEffects.cs (2)"
+    "arpg:the ARPG/Assets/ARPG/Scripts/Core/SpellRules.cs (2)"
    ],
    "context": "Wall vapour",
    "origin": "plain",
@@ -116257,24 +116501,24 @@
    ],
    "count": {
     "wizard": 7,
-    "arpg": 11
+    "arpg": 14
    },
-   "total": 18,
+   "total": 21,
    "kinds": [
     "doc",
     "game",
     "label"
    ],
-   "fileCount": 9,
+   "fileCount": 10,
    "files": [
     "arpg:the ARPG/Assets/ARPG/Resources/Art/World-v2/Environment/house-mesh.json (10)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Art/World-v2/Environment/period-house-mesh.json (3)",
     "wizard:tools/gui_framekit/components/frames/window/demo.html (1)",
     "wizard:tools/gui_framekit/index.html (1)",
     "wizard:tools/spellforge/index.html (1)",
     "wizard:tools/spellforge/catalog.json (1)",
     "wizard:tools/rpg_inventory/core/expansion_ready/weapons.tsv (1)",
-    "wizard:tools/rpg_inventory/core/targets-600.tsv (1)",
-    "wizard:tools/rpg_inventory/docs/CASE-STUDY.md (1)"
+    "wizard:tools/rpg_inventory/core/targets-600.tsv (1)"
    ],
    "context": "Inlay Window",
    "origin": "plain",
@@ -117890,7 +118134,7 @@
    ],
    "fileCount": 3,
    "files": [
-    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-c4ddaf2fe6c0e3e599c9/Sources/assembly.json (1)",
+    "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/approach/bake-3ba087c18193c7943723/Sources/assembly.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/depths/bake-27edd7372f6b329685df/Sources/assembly.json (1)",
     "arpg:the ARPG/Assets/ARPG/Resources/Cartographer3D/StartingSlice/settlement/bake-086a2a6db65cea79c794/Sources/assembly.json (1)"
    ],
@@ -118070,14 +118314,14 @@
    ],
    "count": {
     "wizard": 125,
-    "arpg": 70
+    "arpg": 68
    },
-   "total": 195,
+   "total": 193,
    "kinds": [
     "doc",
     "game"
    ],
-   "fileCount": 19,
+   "fileCount": 17,
    "files": [
     "wizard:tools/geometric_skilltree/assets/tree-data.js (52)",
     "wizard:tools/geometric_skilltree/scripts/author-tree.mjs (52)",

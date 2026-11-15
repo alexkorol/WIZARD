@@ -1,6 +1,6 @@
 {
  "rule": "Keep a term only if (a) the owner introduced it, (b) it is a plain English description of what it does, or (c) it is the standard PoE1/PoE2 term used in the same meaning. Everything else is purged (renamed plainly, or removed with its mechanic if that mechanic was invented and does nothing). 'Spirit' and 'blood' were named by the owner as made up (2026-11-08).",
- "generated": "2026-11-10",
+ "generated": "2026-11-15",
  "howToAdd": "A new term enters only with its origin: owner (quote the owner), poe (same meaning as in PoE), or plain (plain English used plainly). Edit term-verdicts.json and rerun term-inventory.mjs --glossary.",
  "terms": [
   {
@@ -462,10 +462,6 @@
    "origin": "plain"
   },
   {
-   "term": "applies",
-   "origin": "plain"
-  },
-  {
    "term": "apply",
    "origin": "plain"
   },
@@ -688,6 +684,10 @@
   {
    "term": "attributes",
    "origin": "poe"
+  },
+  {
+   "term": "attribution",
+   "origin": "plain"
   },
   {
    "term": "audio",
@@ -991,10 +991,6 @@
   },
   {
    "term": "being",
-   "origin": "plain"
-  },
-  {
-   "term": "belongings",
    "origin": "plain"
   },
   {
@@ -1344,6 +1340,10 @@
   {
    "term": "bound",
    "origin": "plain"
+  },
+  {
+   "term": "bow",
+   "origin": "poe"
   },
   {
    "term": "bowl",
@@ -2351,6 +2351,10 @@
    "term": "colours",
    "origin": "plain",
    "note": "plain English (British spelling)"
+  },
+  {
+   "term": "column",
+   "origin": "plain"
   },
   {
    "term": "combat",
@@ -3563,6 +3567,10 @@
    "origin": "plain"
   },
   {
+   "term": "dressed",
+   "origin": "plain"
+  },
+  {
    "term": "dried",
    "origin": "plain"
   },
@@ -3812,6 +3820,10 @@
   },
   {
    "term": "elixir",
+   "origin": "plain"
+  },
+  {
+   "term": "elm",
    "origin": "plain"
   },
   {
@@ -4456,6 +4468,10 @@
   },
   {
    "term": "firebolt",
+   "origin": "plain"
+  },
+  {
+   "term": "fired",
    "origin": "plain"
   },
   {
@@ -5918,10 +5934,6 @@
    "note": "Code identifier, file format, hex colour, acronym, bone or asset name; not game vocabulary."
   },
   {
-   "term": "if",
-   "origin": "plain"
-  },
-  {
    "term": "ignite",
    "origin": "poe"
   },
@@ -6328,6 +6340,10 @@
    "origin": "plain"
   },
   {
+   "term": "julien",
+   "origin": "plain"
+  },
+  {
    "term": "kadesh",
    "origin": "real-world",
    "note": "Real archaeological site, find, period, place, museum or scholar cited in item research (item-types-by-skill-zone.json / ITEM-TYPES-BY-SKILL-ZONE.md)."
@@ -6371,6 +6387,10 @@
   },
   {
    "term": "keratin",
+   "origin": "plain"
+  },
+  {
+   "term": "kevin",
    "origin": "plain"
   },
   {
@@ -6733,6 +6753,10 @@
   },
   {
    "term": "license",
+   "origin": "plain"
+  },
+  {
+   "term": "licensed",
    "origin": "plain"
   },
   {
@@ -9553,6 +9577,10 @@
    "origin": "plain"
   },
   {
+   "term": "restarts",
+   "origin": "plain"
+  },
+  {
    "term": "rested",
    "origin": "plain"
   },
@@ -9800,8 +9828,7 @@
   },
   {
    "term": "road",
-   "origin": "plain",
-   "note": "replacement word (Silkroad -> Silk Road)"
+   "origin": "plain"
   },
   {
    "term": "roar",
@@ -11210,6 +11237,10 @@
    "origin": "plain"
   },
   {
+   "term": "spring",
+   "origin": "plain"
+  },
+  {
    "term": "sprint",
    "origin": "poe"
   },
@@ -11460,10 +11491,6 @@
   },
   {
    "term": "storage",
-   "origin": "plain"
-  },
-  {
-   "term": "store",
    "origin": "plain"
   },
   {
