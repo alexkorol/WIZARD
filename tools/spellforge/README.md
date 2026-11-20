@@ -20,6 +20,12 @@ Single-file WebGL2 laboratory for spell, aura, fire, atmosphere, item and HUD ef
 
 The ARPG (Unity) ships `Resources/VFX/spellforge-catalog.json` built from `catalog.json`, maps its spells to Spell Effects Lab effect ids, and carries an HLSL port of `lib.glsl` as `Shaders/Spellforge.hlsl`. The ARPG set (Spark, Shock Nova, Frost Nova, Frozen Orb, Arctic Armour, Geyser, Spiralling hammers, Righteous Fire, Fireball Volley, Meteor, Grasping Vines, Tornado, Blade Vortex, Corpse Explosion) is the shortlist for the skills system.
 
+## Fire Vortex page
+
+`fire-vortex.html` is a separate single-file WebGL2 page, added 20 November 2026 from a Claude artifact made for the owner: a raymarched vortex of black smoke and fire with an eye at its centre, short lightning strikes and embers, over basalt slabs split by magma fissures. It is the page as made, with its title and control labels renamed plainly (Intensity, Spin, Darkness, Steps); shader code, ids and parameters are unchanged. The lab's top bar links to it. It is not one of the layered effects and is not in `catalog.json`.
+
+The ARPG runs an HLSL port of it as the Fire Vortex spell (`Shaders/FireVortex.hlsl`, `FireVortex.shader`, `FireVortexGround.shader`, `Scripts/Runtime/AuraLabVortex.cs`) and keeps the untouched original at `ArtSource/VFX/FireVortex/2026-11-20/`.
+
 ## Limits
 
 - No laboratory adapter, scenarios or state export; ratings live in the browser's local storage only.

@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fire Vortex</title>
+<style>
+  :root { --ink:#f1d2c8; --dim:#9a756f; --line:rgba(255,60,40,.24); --accent:#e0122a; --deep:#5a0010; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:#040203; overflow:hidden; color:var(--ink);
+    font:12px/1.4 ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; }
+  canvas { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:grab; }
+  canvas:active { cursor:grabbing; }
+  #panel { position:fixed; top:14px; left:14px; width:232px; padding:12px 14px 10px;
+    background:linear-gradient(160deg, rgba(20,4,6,.84), rgba(6,2,3,.8));
+    border:1px solid var(--line); border-radius:3px; backdrop-filter:blur(6px);
+    box-shadow:0 0 0 1px rgba(0,0,0,.6), 0 10px 40px rgba(0,0,0,.55); user-select:none; }
+  #panel.hidden { display:none; }
+  h1 { margin:0 0 2px; font:600 13px/1.2 Georgia, "Times New Roman", serif; letter-spacing:.22em;
+    text-transform:uppercase; color:#ffcfc2; text-shadow:0 0 12px rgba(255,20,30,.75); }
+  .sub { color:var(--dim); font-size:10px; letter-spacing:.08em; margin-bottom:10px; }
+  label { display:grid; grid-template-columns:74px 1fr 30px; align-items:center; gap:8px; margin:6px 0;
+    color:var(--dim); text-transform:uppercase; letter-spacing:.1em; font-size:10px; }
+  label output { color:var(--ink); text-align:right; font-variant-numeric:tabular-nums; }
+  input[type=range] { -webkit-appearance:none; appearance:none; width:100%; height:14px; background:transparent; margin:0; }
+  input[type=range]::-webkit-slider-runnable-track { height:2px; background:linear-gradient(90deg,var(--deep),var(--accent)); }
+  input[type=range]::-moz-range-track { height:2px; background:linear-gradient(90deg,var(--deep),var(--accent)); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:9px; height:14px; margin-top:-6px;
+    background:#ffd9cf; border:0; border-radius:1px; box-shadow:0 0 8px rgba(255,40,40,.9); }
+  input[type=range]::-moz-range-thumb { width:9px; height:14px; background:#ffd9cf; border:0; border-radius:1px;
+    box-shadow:0 0 8px rgba(255,40,40,.9); }
+  input[type=range]:focus-visible { outline:1px solid var(--accent); outline-offset:2px; }
+  .row { display:flex; gap:6px; margin-top:10px; }
+  button { flex:1; padding:6px 0; background:rgba(224,18,42,.08); color:var(--ink); border:1px solid var(--line);
+    border-radius:2px; font:inherit; font-size:10px; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; }
+  button:hover { background:rgba(224,18,42,.22); border-color:rgba(255,90,80,.55); }
+  button:focus-visible { outline:1px solid var(--accent); outline-offset:1px; }
+  #stat { margin-top:9px; color:var(--dim); font-size:10px; letter-spacing:.06em; display:flex; justify-content:space-between; }
+  #back { display:block; margin-top:9px; color:var(--dim); font-size:10px; letter-spacing:.1em; text-transform:uppercase; text-decoration:none; }
+  #back:hover, #back:focus-visible { color:var(--ink); }
+  #hint { position:fixed; left:14px; bottom:12px; color:rgba(200,150,140,.5); font-size:10px; letter-spacing:.08em; pointer-events:none; }
+  #err { position:fixed; inset:0; display:none; padding:28px; background:#0a0405; color:#ff9d86; white-space:pre-wrap; overflow:auto; z-index:9; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="panel">
+  <h1>Fire Vortex</h1>
+  <div class="sub">black smoke and fire over magma fissures</div>
+  <label>Intensity <input id="fury" type="range" min="0.3" max="2" step="0.01" value="1"><output></output></label>
+  <label>Spin <input id="twist" type="range" min="0.2" max="2" step="0.01" value="1"><output></output></label>
+  <label>Darkness <input id="dark" type="range" min="0" max="1" step="0.01" value="0.85"><output></output></label>
+  <label>Lightning <input id="bolt" type="range" min="0" max="2" step="0.01" value="1"><output></output></label>
+  <label>Smoke <input id="smoke" type="range" min="1" max="14" step="0.1" value="10"><output></output></label>
+  <label>Lava <input id="lava" type="range" min="0" max="1.5" step="0.01" value="1"><output></output></label>
+  <label>Steps <input id="detail" type="range" min="32" max="96" step="4" value="64"><output></output></label>
+  <div class="row">
+    <button id="strike" type="button">Strike</button>
+    <button id="pause" type="button">Pause</button>
+    <button id="orbit" type="button">Orbit on</button>
+  </div>
+  <div id="stat"><span id="fps">— fps</span><span id="res">—</span></div>
+  <a id="back" href="index.html">Spell Effects Lab</a>
+</div>
+<div id="hint">drag orbit · wheel zoom · double-click or space: strike · H: hide panel</div>
+<div id="err"></div>
+
+<script>
+(() => {
+'use strict';
+const canvas = document.getElementById('c');
+const errBox = document.getElementById('err');
+const fail = (m) => { errBox.style.display = 'block'; errBox.textContent = m; };
+const gl = canvas.getContext('webgl2', { antialias:false, alpha:false, powerPreference:'high-performance' });
+if (!gl) { fail('This shader needs WebGL2, which this browser or device is not providing.'); return; }
+
+// each bolt: a 16-segment fractal main channel plus two 3-segment forks, sent as one point chain
+const NSHEET = 2, NBOLT = 6, NFL = NBOLT + NSHEET, MAIN = 16, BR = 3, PTS = MAIN + 1 + 2 * (BR + 1), NPT = NBOLT * PTS;
+// cloud disc dimensions, shared by shader and CPU
+const RC = 3.5, YC = 1.65, HUP = 0.85, HDN = 0.65;
+
+const VS = `#version 300 es
+void main(){
+  vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
+  gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
+}`;
+
+const FS = `#version 300 es
+precision highp float;
+precision highp sampler2D;
+out vec4 fragColor;
+
+uniform vec2  uRes;
+uniform float uT;
+uniform float uFrame;
+uniform sampler2D uNoise;
+uniform vec3  uRo, uFwd, uRight, uUp;
+uniform float uFocal;
+uniform vec4  uPh;       // two shear phases + their blend weights
+uniform float uFury, uTwist, uDark, uSmoke, uLava;
+uniform int   uSteps;
+uniform vec4  uFlash[${NFL}];     // bolt lights, then sheet-lightning lights: xyz world pos, w intensity
+uniform vec4  uPts[${NPT}];       // bolt point chains: xy screen, z intensity of the segment leaving this point (0 = chain break), w width
+
+const float PI   = 3.14159265;
+const float RC   = ${RC.toFixed(3)};
+const float YC   = ${YC.toFixed(3)};
+const float HUP2 = ${(HUP * HUP).toFixed(4)};
+const float HDN2 = ${(HDN * HDN).toFixed(4)};
+const float YLO  = 0.04;
+const float YHI  = 3.75;
+const float RB   = 5.6;
+
+// ---------- noise ----------
+float noise(vec3 x){
+  vec3 p = floor(x), f = fract(x);
+  f = f * f * (3.0 - 2.0 * f);
+  vec2 uv = (p.xy + vec2(37.0, 17.0) * p.z) + f.xy;
+  vec2 rg = textureLod(uNoise, (uv + 0.5) / 256.0, 0.0).yx;
+  return mix(rg.x, rg.y, f.z);
+}
+float fbm(vec3 p){
+  float s = 0.0, a = 0.5;
+  for (int i = 0; i < 4; i++){ s += a * noise(p); p = p * 2.03 + vec3(1.7, 9.2, 3.1); a *= 0.5; }
+  return s / 0.9375;
+}
+float fbm2(vec3 p){
+  return 0.5 * noise(p) + 0.3 * noise(p * 2.1 + 4.7) + 0.2 * noise(p * 4.3 + 9.1);
+}
+vec4 hash4(float n){
+  return fract(sin(vec4(n, n + 1.0, n + 2.0, n + 3.0) * vec4(12.9898, 78.233, 37.719, 93.989)) * 43758.5453);
+}
+vec2 hash2(vec2 p){
+  return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453);
+}
+// x: distance to nearest cell point, y: distance-ish to nearest cell border
+vec2 voro(vec2 x, float t){
+  vec2 n = floor(x), f = fract(x);
+  float f1 = 8.0, f2 = 8.0;
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++){
+    vec2 g = vec2(float(i), float(j));
+    vec2 o = 0.5 + 0.38 * sin(t + 6.2831 * hash2(n + g));
+    vec2 r = g + o - f;
+    float d = dot(r, r);
+    if (d < f1){ f2 = f1; f1 = d; } else if (d < f2){ f2 = d; }
+  }
+  f1 = sqrt(f1); f2 = sqrt(f2);
+  return vec2(f1, f2 - f1);
+}
+
+// ---------- the storm ----------
+// Profile: a wide disc whose top piles up into a towering wall around the eye
+// and whose belly sags into a wall cloud, thinning to a ragged shelf at the rim.
+float discFall(float d, float y, float ang, out float dy){
+  dy = y - YC + 0.07 * sin(2.4 * d - uT * 1.3) * smoothstep(0.3, 2.5, d);   // slow radial swell, no rigid turning
+  float gw = (d - 1.25) / 0.75, gs = (d - 1.6);
+  float hu = ${HUP.toFixed(3)} * (0.72 + 0.78 * exp(-gw * gw));
+  float hd = ${HDN.toFixed(3)} * (0.90 + 0.50 * exp(-gs * gs));
+  float h  = dy > 0.0 ? hu : hd;
+  float f  = 1.0 - sqrt(d * d / (RC * RC) + dy * dy / (h * h));
+  if (dy < 0.0){
+    // The storm stands on the ground: below the disc the same body continues
+    // down as a wall that flares outward at its foot, stacked in shelves. It is
+    // part of the cloud proper, so it gets every layer of detail the top gets.
+    float fc = 1.0 - d / (RC * 0.90 + 0.45 * (1.0 - clamp(y / YC, 0.0, 1.0))) + 0.05 * sin(y * 11.0 + d * 2.0);
+    f = max(f, fc);
+  }
+  return f - 0.55 * smoothstep(0.75, 0.0, d) * smoothstep(-0.30, 0.10, dy);   // the eye is a pit in the top, with a solid floor
+}
+float swirl(float d, float y){
+  // angular speed: ~5 rad/s at the eye wall falling to ~0.2 at the rim, so the
+  // rim also moves slower in absolute terms and the middle visibly races
+  return uTwist * (0.06 + 4.0 / pow(d + 0.9, 2.2)) * (1.0 + 0.10 * (y - YC));
+}
+float heartbeat(){
+  float a = max(sin(uT * 2.1), 0.0), b = max(sin(uT * 2.1 - 0.85), 0.0);
+  return pow(a, 8.0) + 0.6 * pow(b, 8.0);
+}
+
+// cheap density probe (one octave) used to shadow the light coming from the eye
+float probe(vec3 p){
+  float d = length(p.xz), ang = atan(p.z, p.x), dy;
+  float fall = discFall(d, p.y, ang, dy);
+  if (fall < -0.62) return 0.0;
+  float w = swirl(d, p.y), yy = p.y * 1.25 - uT * 0.30;
+  float a1 = ang + uPh.x * w, a2 = ang + uPh.y * w;
+  float n = uPh.z * noise(vec3(d * cos(a1), yy, d * sin(a1)) * 1.5)
+          + uPh.w * noise((vec3(d * cos(a2), yy, d * sin(a2)) + vec3(13.7, 0.0, -7.3)) * 1.5);
+  return clamp(fall * 1.7 + (n - 0.5) * 1.7, 0.0, 1.0);
+}
+
+// density. heat = open flame, glow = how much nearby fire soaks the smoke, fall = depth into the disc
+float map(vec3 p, out float heat, out float fall, out float glow, out float crown, out float sheen){
+  heat = 0.0; glow = 0.0; crown = 0.0; sheen = 0.0;
+  float d   = length(p.xz);
+  float ang = atan(p.z, p.x);
+  float dy;
+  fall = discFall(d, p.y, ang, dy);
+
+  // Nothing rotates rigidly: angular speed falls off with radius (fast core,
+  // slow rim) and the advection time never starts at zero, so every streak is
+  // already smeared along the flow and keeps stretching until it fades.
+  float w  = swirl(d, p.y);
+  float a1 = ang + uPh.x * w;
+  float a2 = ang + uPh.y * w;
+
+  float curt = 0.0;
+  if (fall < -0.62) return curt;
+
+  // slow boiling that does not follow the spin at all
+  float tw1 = noise(vec3(p.xz * 0.7, uT * 0.22));
+  float tw2 = noise(vec3(p.xz * 0.7 + 11.3, uT * 0.22 + 5.0));
+  float dw = d + 0.50 * (tw1 - 0.5);
+  float yy = (p.y + 0.40 * (tw2 - 0.5)) * 1.25 - uT * 0.30;
+  vec3 q1 = vec3(dw * cos(a1), yy, dw * sin(a1));
+  vec3 q2 = vec3(dw * cos(a2), yy, dw * sin(a2)) + vec3(13.7, 0.0, -7.3);
+  float n = uPh.z * fbm(q1 * 1.5) + uPh.w * fbm(q2 * 1.5);
+  n = (n - 0.5) * 1.45 + 0.5;
+
+  // big slow lobes: break the round outline and carry the dead-black patches
+  float lobe = uPh.z * noise(q1 * 0.55 + vec3(5.2, 0.0, 1.3)) + uPh.w * noise(q2 * 0.55 + vec3(5.2, 0.0, 1.3));
+  // fine filaments that fray every edge
+  float fineN = uPh.z * noise(q1 * 3.4 + 3.0) + uPh.w * noise(q2 * 3.4 + 3.0) - 0.5;
+  // cauliflower billows: freshly risen, barely sheared yet, strongest on the top surface
+  float b1 = ang + (uPh.x - 3.5) * w, b2 = ang + (uPh.y - 3.5) * w;
+  float bn = uPh.z * abs(2.0 * noise(vec3(dw * cos(b1), yy, dw * sin(b1)) * 2.3) - 1.0)
+           + uPh.w * abs(2.0 * noise(vec3(dw * cos(b2), yy, dw * sin(b2)) * 2.3 + 7.7) - 1.0);
+  // second, finer tier of billows riding on the first (cauliflower)
+  // ...but ridged instead of rounded, so the crowns come up torn and jagged like flame, not soft like cotton
+  float bn2 = uPh.z * (1.0 - abs(2.0 * noise(vec3(dw * cos(b1), yy, dw * sin(b1)) * 5.1 + 2.2) - 1.0))
+            + uPh.w * (1.0 - abs(2.0 * noise(vec3(dw * cos(b2), yy, dw * sin(b2)) * 5.1 + 9.9) - 1.0));
+  bn = bn * 0.70 + bn2 * bn2 * 0.55;
+  float topW = max(smoothstep(-0.25, 0.35, dy),                              // billows on the top surface...
+                   smoothstep(0.0, -0.3, dy) * smoothstep(0.60, 0.20, fall)); // ...and all down the outer wall
+
+  float body = fall + 0.30 * (lobe - 0.5);
+  float shape = clamp(body * 1.7 + (n - 0.5) * 2.0 + 1.4 * (bn - 0.52) * topW
+                      + 0.45 * fineN * (1.0 - clamp(body, 0.0, 1.0)), 0.0, 1.0);
+  // a solid heart: wherever you are properly inside the disc there is always
+  // dense black smoke, whatever the noise does, so nothing shows through it
+  float solid = smoothstep(-0.04, 0.14, fall + 0.20 * (n - 0.5));
+  if (shape <= 0.0 && solid <= 0.0) return curt;
+
+  float flame = smoothstep(0.44, 0.74, n);
+  float edge  = smoothstep(0.50, 0.02, fall);
+  float lick  = smoothstep(0.65, 0.82, n + 0.40 * fineN);
+  float beat  = heartbeat();
+  heat = shape * lick * (0.30 + 0.40 * edge + 0.05 * smoothstep(0.0, -0.45, dy));
+  heat *= 1.0 - 0.9 * topW * smoothstep(0.30, 0.70, bn);                // billow crowns stay black
+  heat += shape * 0.42 * flame * topW * smoothstep(0.34, 0.14, bn);     // fire glows up from the creases between them                                        // billow crowns stay black
+  heat += shape * (0.18 + 0.22 * beat) * smoothstep(1.0, 0.1, d);        // furnace at the eye, throbbing
+  heat *= 1.0 + 0.25 * sin(d * 2.6 - uT * 4.0 + n * 6.0);               // pulses rolling outward
+
+  // the ragged fringe burns: torn flakes of fire all around the outer edge, thickest near the ground
+  float rimFire = smoothstep(0.16, 0.0, fall) * smoothstep(0.64, 0.80, n + 0.45 * fineN) * smoothstep(RC * 0.7, RC * 1.0, d);
+  heat += shape * rimFire * (0.50 + 0.30 * smoothstep(0.2, -0.5, dy));
+
+  float dk = smoothstep(0.30, 0.50, lobe) * uDark;
+  heat = clamp(heat * (1.0 - 0.9 * dk * (1.0 - 0.35 * rimFire)), 0.0, 1.0);
+  glow = shape * smoothstep(0.46, 0.76, n + 0.25 * fineN) * (1.0 - 0.8 * dk);
+  crown = topW * smoothstep(0.50, 0.95, bn);
+  // long sheared streaks catch a faint cold sheen, like wet black glass
+  float st = uPh.z * noise(q1 * vec3(7.0, 2.2, 7.0) + 1.7) + uPh.w * noise(q2 * vec3(7.0, 2.2, 7.0) + 1.7);
+  sheen = smoothstep(0.52, 0.72, st) * smoothstep(-0.1, 0.3, dy) * (1.0 - 0.6 * crown);
+
+  float sheath = smoothstep(0.55, -0.15, fall);                         // sooty outer skin
+  // The cloud is a body, not a haze: density snaps from nothing to fully thick
+  // across a thin skin, so every billow and wisp has a hard, opaque surface.
+  return max(curt, max(solid * 2.0, smoothstep(0.0, 0.09, shape) * 1.5));
+}
+
+// black -> blood -> crimson -> searing
+vec3 fireRamp(float h){ return pow(vec3(h), vec3(1.05, 3.4, 5.0)) * vec3(3.2, 1.25, 0.95); }
+// incandescent rock
+vec3 lavaRamp(float t){ return vec3(3.0 * t, 0.78 * pow(t, 3.0), 0.58 * pow(t, 4.5)); }   // same blood-to-searing heat as the storm
+
+float flashAt(vec3 p, float k){
+  float f = 0.0;
+  for (int i = 0; i < ${NFL}; i++){
+    float w = uFlash[i].w;
+    if (w > 0.0){ vec3 dv = p - uFlash[i].xyz; f += w / (1.0 + k * dot(dv, dv)); }
+  }
+  return f;
+}
+
+vec2 project(vec3 p, out float z){
+  vec3 v = p - uRo;
+  z = dot(v, uFwd);
+  return vec2(dot(v, uRight), dot(v, uUp)) * uFocal / max(z, 0.001);
+}
+
+// ---------- ground: black basalt slabs split by magma-filled fissures ----------
+vec3 lava(vec3 gp, float tg, vec3 rd){
+  vec2  p  = gp.xz;
+  float gd = length(p);
+  float t  = uT;
+
+  // small fixed irregularities so slab edges are chipped, never wavy
+  vec2 rag  = vec2(fbm2(vec3(p * 2.3, 1.0)), fbm2(vec3(p * 2.3 + 5.1, 2.0))) - 0.5;
+  vec2 fine = vec2(noise(vec3(p * 9.0, 4.0)), noise(vec3(p * 9.0 + 3.3, 5.0))) - 0.5;
+  vec2 wob  = rag * 0.10 + fine * 0.035;
+  vec2 vp   = p + wob;
+
+  // heat field: hottest under the eye, dead outside the storm's footprint
+  float edgeN = (fbm2(vec3(p * 0.7, 3.0)) - 0.5) * 1.5 + rag.x * 0.5;
+  float hotz  = smoothstep(RC + 1.3, RC - 1.2, gd + edgeN) * min(uLava, 1.5);
+  float far   = smoothstep(RC + 1.5, RC + 0.3, gd + edgeN) * step(0.01, uLava);
+
+  // fissure width varies along its length: gaping in places, hairline in others
+  float wN = noise(vec3(p * 0.9, 6.0));
+  float wd = max(1e-4, mix(0.02, 0.27, hotz) * (0.35 + 1.3 * wN * wN) * far);
+
+  // the magma sits below the slab tops, so look down into the fissure (parallax)
+  const float DEPTH = 0.075;
+  vec2 pd  = p + rd.xz / max(-rd.y, 0.15) * DEPTH;
+  vec2 v1  = voro(vp * 0.95, 1.7);                 // slab tops
+  vec2 v1d = voro((pd + wob) * 0.95, 1.7);         // magma level
+  float open  = smoothstep(wd, wd * 0.72, v1.y) * far;            // gap in the slab tops
+  float pool  = smoothstep(wd * 1.05, wd * 0.80, v1d.y);          // magma actually visible
+  float wall  = open * (1.0 - pool);                              // fissure wall
+  float magma = open * pool;
+
+  // magma: brightest along the centre line, with churning heat and dark scabs
+  float cen   = clamp(1.0 - v1d.y / wd, 0.0, 1.0);
+  float flowN = fbm(vec3(pd * 3.2 + vec2(t * 0.10, -t * 0.07), t * 0.12));
+  float scab  = smoothstep(0.58, 0.70, fbm2(vec3(pd * 8.0, t * 0.06))) * (1.0 - cen * cen);
+  float pulse = 0.80 + 0.20 * sin(t * 1.6 - gd * 1.8 + flowN * 7.0);
+  float temp  = (0.42 + 0.50 * cen + 0.55 * (flowN - 0.45)) * (0.55 + 0.6 * hotz) * pulse;
+  temp *= 1.0 - 0.75 * scab;
+
+  // bubbles in the widest pools
+  float bubMask = magma * smoothstep(0.07, 0.14, wd);
+  float bub = 0.0, rim = 0.0, glint = 0.0;
+  if (bubMask > 0.0){
+    vec2 bp = pd * 5.0, bn = floor(bp), bf = fract(bp);
+    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++){
+      vec2 g = vec2(float(i), float(j));
+      vec2 h = hash2(bn + g + 31.7);
+      float h3 = fract(h.x * 57.3 + h.y * 13.1);
+      float u  = fract(t * (0.30 + 0.55 * h3) + h.x * 9.0);
+      vec2  c  = g + 0.2 + 0.6 * h - bf;
+      float dist = length(c);
+      float rmax = 0.13 + 0.22 * h3 * h3;
+      float grow = smoothstep(0.0, 0.72, u);
+      float r    = rmax * grow + 1e-4;
+      float alive = step(u, 0.72);
+      bub   += alive * smoothstep(r, r * 0.15, dist) * (0.25 + 0.75 * grow);
+      rim   += alive * smoothstep(0.045, 0.0, abs(dist - r)) * grow;
+      glint += alive * smoothstep(r * 0.28, 0.0, length(c - r * vec2(0.32, -0.30))) * grow;
+      float pu = clamp((u - 0.72) / 0.28, 0.0, 1.0);
+      float pr = rmax * (1.0 + 1.4 * pu);
+      bub += (1.0 - alive) * (smoothstep(0.06, 0.0, abs(dist - pr)) * (1.0 - pu) * 0.9
+                            + smoothstep(rmax * 0.7, 0.0, dist) * (1.0 - pu) * (1.0 - pu) * 1.3);
+    }
+  }
+  temp = temp * (1.0 - 0.6 * rim * bubMask) + bub * bubMask * 0.45;
+
+  // hairline secondary cracks: cooler, only in the hottest ground
+  vec2 v2 = voro(vp * 2.9 + 11.0, 4.1);
+  float hair = exp(-v2.y * 55.0) * hotz * hotz * far * step(0.4, hash2(floor(vp * 0.95) + 3.0).x) * (1.0 - open);
+
+  // basalt slab tops: near-black, pitted, each slab its own tone, chipped edges
+  float grit = 0.45 * noise(vec3(p * 23.0, 7.0)) + 0.30 * noise(vec3(p * 51.0, 8.0)) + 0.45 * fbm2(vec3(p * 6.0, 9.0));
+  vec3  alb  = vec3(0.034, 0.028, 0.028) * (0.15 + 1.6 * grit * grit);
+  alb *= 0.45 + 0.85 * smoothstep(0.0, 0.10, v1.y);
+  alb *= 0.70 + 0.6 * hash2(floor(vp * 0.95) + 9.0).y;
+  float lip = exp(-max(v1.y - wd, 0.0) * 16.0) * far;               // slab lips catch the magma's light
+  vec3 L = vec3(0.018, 0.008, 0.009)
+         + vec3(1.0, 0.08, 0.04) * (0.8 * uFury / (1.0 + gd * gd * 0.14))
+         + vec3(1.0, 0.09, 0.04) * lip * (0.5 + 2.2 * hotz)
+         + vec3(1.0, 0.10, 0.07) * flashAt(gp, 1.2) * 4.0;
+  vec3 stone = alb * L;
+
+  // fissure walls: rough rock glowing hotter toward the magma
+  float wallDepth = clamp((wd - v1d.y) / wd + 0.5, 0.0, 1.0);
+  vec3 wallCol = vec3(0.50, 0.028, 0.014) * (0.25 + 1.2 * grit) * (0.3 + 1.1 * wallDepth) * (0.4 + 0.8 * hotz);
+
+  float gain = 0.42 + 0.33 * uFury;
+  vec3 col = stone * (1.0 - open) + wallCol * wall * gain
+           + lavaRamp(clamp(temp, 0.0, 1.25)) * magma * gain
+           + lavaRamp(0.42) * hair * gain * (0.6 + 0.4 * pulse)
+           + vec3(1.0, 0.55, 0.50) * glint * bubMask * 0.25
+           + vec3(1.0, 0.045, 0.02) * exp(-v1.y * 5.0) * far * (0.03 + 0.10 * hotz) * pulse;   // heat bloom in the air
+  return mix(col, vec3(0.004, 0.001, 0.001), 1.0 - exp(-tg * 0.028));
+}
+
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  vec3 ro = uRo;
+  vec3 rd = normalize(uv.x * uRight + uv.y * uUp + uFocal * uFwd);
+
+  const vec3 lc = vec3(1.0, 0.09, 0.06);          // lightning
+  const vec3 glowTint = vec3(1.0, 0.11, 0.05);    // storm's inner light
+  float flick = 0.82 + 0.18 * noise(vec3(uT * 3.1, 1.3, 7.7)) + 0.1 * sin(uT * 17.0);
+
+  // ---------- background ----------
+  vec3 bg;
+  if (rd.y < -0.0005){
+    float tg = -ro.y / rd.y;
+    bg = lava(ro + rd * tg, tg, rd);
+  } else {
+    bg = mix(vec3(0.020, 0.002, 0.004), vec3(0.003, 0.001, 0.002), pow(max(rd.y, 0.0), 0.45));
+  }
+
+  // ---------- march the disc ----------
+  float a = dot(rd.xz, rd.xz), b = dot(ro.xz, rd.xz), c = dot(ro.xz, ro.xz) - RB * RB;
+  float disc = b * b - a * c;
+  float t0 = 0.0, t1 = -1.0;
+  if (disc > 0.0 && a > 1e-6){ float s = sqrt(disc); t0 = (-b - s) / a; t1 = (-b + s) / a; }
+  if (abs(rd.y) > 1e-5){
+    float ta = (YLO - ro.y) / rd.y, tb = (YHI - ro.y) / rd.y;
+    t0 = max(t0, min(ta, tb)); t1 = min(t1, max(ta, tb));
+  } else if (ro.y < YLO || ro.y > YHI) { t1 = -1.0; }
+  t0 = max(t0, 0.0);
+
+  vec3  col = vec3(0.0);
+  float T   = 1.0;
+  const vec3 EYE = vec3(0.0, YC + 0.08, 0.0);
+  float eyeI = 1.0 + 1.3 * heartbeat();
+  float Tb[${NBOLT}];
+  float fd[${NBOLT}];
+  for (int k = 0; k < ${NBOLT}; k++){ Tb[k] = 1.0; fd[k] = length(uFlash[k].xyz - ro); }
+
+  if (t1 > t0){
+    float jit = fract(52.9829189 * fract(dot(gl_FragCoord.xy + uFrame * 5.588238, vec2(0.06711056, 0.00583715))));
+    float dt = (t1 - t0) / float(uSteps);
+    float t  = t0 + dt * jit;
+    for (int i = 0; i < 96; i++){
+      if (i >= uSteps || T < 0.015) break;
+      vec3 p = ro + rd * t;
+      float heat, fall, glow, crown, sheen;
+      float dens = map(p, heat, fall, glow, crown, sheen);
+      vec3  toEye = EYE - p;
+      float de2   = dot(toEye, toEye);
+      // the eye itself: a knot of plasma you can see down the pit
+      col += T * fireRamp(0.95) * exp(-de2 * 7.0) * eyeI * 1.1 * dt * uFury;
+      if (dens > 0.002){
+        vec3 E = fireRamp(heat) * uFury;
+        float de = sqrt(de2);
+        // light pouring out of the eye, shadowed by whatever smoke stands in its way
+        float occ = probe(p + toEye / max(de, 0.001) * 0.34);
+        float eyeLight = eyeI / (1.0 + 0.30 * de2) * exp(-occ * 3.2) * (0.05 + 0.95 * crown * crown);   // catches the crowns, leaves the creases black
+        float dxz = length(p.xz);
+        float under = exp(-p.y * 2.2) * smoothstep(RC - 1.0, RC - 0.1, dxz) * smoothstep(RC + 1.2, RC + 0.2, dxz) * min(uLava, 1.2);   // magma glow licking the foot of the wall
+        vec3 lit = vec3(0.020, 0.004, 0.004) * smoothstep(YC - 0.5, YC + 0.9, p.y)
+                 + vec3(0.17, 0.024, 0.020) * crown                       // dull ember light on the billow crowns gives them form
+                 + glowTint * (0.28 * glow * flick * uFury)              // smoke soaked in nearby fire
+                 + glowTint * (0.9 * eyeLight * uFury)
+                 + vec3(1.0, 0.07, 0.03) * under * 1.1
+                 + lc * flashAt(p, 5.0) * 3.5 * (1.0 - 0.6 * clamp(fall, 0.0, 1.0));   // flashes catch the outer billows, not the dense heart
+        vec3 smokeCol = vec3(0.17, 0.085, 0.085) * lit + vec3(0.016, 0.012, 0.014) * sheen;
+        float al = 1.0 - exp(-dens * uSmoke * 3.5 * dt);
+        col += T * (E * 2.1 * dt + (smokeCol + E * 0.85) * al);   // fire shows as glowing surface, not as haze
+        T *= 1.0 - al;
+      }
+      for (int k = 0; k < ${NBOLT}; k++){ if (t < fd[k]) Tb[k] = T; }
+      t += dt;
+    }
+  }
+  col += T * bg;
+
+  // ---------- embers lifting off the lava ----------
+  float zc = dot(vec3(0.0, YC, 0.0) - ro, uFwd);
+  vec3 emb = vec3(0.0);
+  for (int i = 0; i < 44; i++){
+    vec4 h = hash4(float(i) * 7.13 + 3.0);
+    float life = fract(uT * (0.12 + 0.18 * h.x) + h.y);
+    float y  = life * (1.0 + 1.8 * h.z) + 0.03;
+    float r  = RC + 0.2 + 1.1 * h.w - 0.6 * life;        // thrown up from the exposed magma ring
+    float cyc = floor(uT * (0.12 + 0.18 * h.x) + h.y);                // each new ember starts somewhere new
+    float an = (h.z + fract(cyc * 0.618)) * 2.0 * PI - life * (0.25 + 0.35 * h.x) + 0.05 * sin(uT * 1.3 + h.y * 30.0);   // drifts gently with the slow rim
+    vec3 ep = vec3(r * cos(an), y, r * sin(an));
+    float z; vec2 sp = project(ep, z);
+    if (z > 0.2){
+      float s  = 0.020 / z * (0.6 + 0.8 * h.x);
+      float dd = length(uv - sp);
+      float g  = s * s / (dd * dd + s * s * 0.08);
+      g *= sin(life * PI) * (0.6 + 0.4 * sin(uT * 23.0 + h.y * 90.0));
+      g *= mix(1.0, T, step(zc, z));
+      emb += g * mix(vec3(1.0, 0.08, 0.04), vec3(1.0, 0.24, 0.10), h.y);
+    }
+  }
+  col += emb * 0.15 * uFury;
+
+  // ---------- lightning ----------
+  float m = 0.0, halo = 0.0;
+  for (int i = 0; i < ${NPT - 1}; i++){
+    vec4 A = uPts[i];
+    if (A.z <= 0.0) continue;
+    vec4 B = uPts[i + 1];
+    vec2 pa = uv - A.xy, ba = B.xy - A.xy;
+    float hh = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-7), 0.0, 1.0);
+    float dd = length(pa - ba * hh);
+    float I = A.z * mix(1.0, Tb[i / ${PTS}], 0.55);
+    float w = mix(A.w, B.w, hh);
+    float g = w / (dd + w);
+    m    = max(m, g * g * I);
+    float wh = w * 6.0;
+    halo = max(halo, pow(wh / (dd + wh), 2.2) * I);
+  }
+  col += lc * (m * 10.0 + halo * 1.1) + vec3(1.0, 0.78, 0.70) * pow(m, 2.0) * 14.0;
+
+  // ---------- grade ----------
+  col *= 1.0 - 0.34 * dot(uv, uv);
+  col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
+  col = pow(clamp(col, 0.0, 1.0), vec3(0.4545));
+  float l = dot(col, vec3(0.299, 0.587, 0.114));
+  col = mix(vec3(l), col, 1.14);
+  col += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233)) + uFrame) * 43758.5453) - 0.5) / 255.0;
+  fragColor = vec4(col, 1.0);
+}`;
+
+// ---------- GL setup ----------
+function compile(type, src){
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+let prog;
+try {
+  prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+} catch (e) { fail('Shader failed to build:\n\n' + e.message); return; }
+gl.useProgram(prog);
+const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+const U = (n) => gl.getUniformLocation(prog, n);
+const loc = {};
+['uRes','uT','uFrame','uNoise','uRo','uFwd','uRight','uUp','uFocal','uPh','uFury','uTwist','uDark','uSmoke','uLava','uSteps']
+  .forEach(n => loc[n] = U(n));
+loc.uFlash = U('uFlash[0]'); loc.uPts = U('uPts[0]');
+
+// noise texture: G = value, R = value shifted by (37,17) so one fetch gives two z-slices
+(() => {
+  const N = 256, v = new Uint8Array(N * N), px = new Uint8Array(N * N * 4);
+  let s = 1337;
+  for (let i = 0; i < v.length; i++){ s = (Math.imul(s, 1664525) + 1013904223) >>> 0; v[i] = s >>> 24; }
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++){
+    const i = (y * N + x) * 4;
+    px[i]     = v[((y + 17) % N) * N + ((x + 37) % N)];
+    px[i + 1] = v[y * N + x];
+    px[i + 2] = 0; px[i + 3] = 255;
+  }
+  const tex = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+  gl.uniform1i(loc.uNoise, 0);
+})();
+
+// ---------- controls ----------
+const P = {};
+const fmt = { detail: v => String(v | 0), smoke: v => v.toFixed(1) };
+['fury','twist','dark','bolt','smoke','lava','detail'].forEach(id => {
+  const el = document.getElementById(id), out = el.parentElement.querySelector('output');
+  const sync = () => { P[id] = parseFloat(el.value); out.textContent = (fmt[id] || (v => v.toFixed(2)))(P[id]); };
+  el.addEventListener('input', sync); sync();
+});
+let paused = false, autoOrbit = true;
+const pauseBtn = document.getElementById('pause'), orbitBtn = document.getElementById('orbit');
+pauseBtn.onclick = () => { paused = !paused; pauseBtn.textContent = paused ? 'Resume' : 'Pause'; };
+orbitBtn.onclick = () => { autoOrbit = !autoOrbit; orbitBtn.textContent = autoOrbit ? 'Orbit on' : 'Orbit off'; };
+document.getElementById('strike').onclick = () => burst();
+const panel = document.getElementById('panel'), hint = document.getElementById('hint');
+addEventListener('keydown', (e) => {
+  if (e.target instanceof HTMLInputElement) return;
+  if (e.key === 'h' || e.key === 'H') { panel.classList.toggle('hidden'); hint.style.display = panel.classList.contains('hidden') ? 'none' : ''; }
+  if (e.code === 'Space') { e.preventDefault(); burst(); }
+});
+
+// camera
+const cam = { yaw: 0.6, pitch: 0.82, dist: 13.5, focal: 1.5 };
+let drag = null;
+canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  cam.yaw   -= (e.clientX - drag.x) * 0.006;
+  cam.pitch  = Math.min(1.35, Math.max(0.03, cam.pitch + (e.clientY - drag.y) * 0.005));
+  drag.x = e.clientX; drag.y = e.clientY;
+});
+const endDrag = () => { drag = null; };
+canvas.addEventListener('pointerup', endDrag); canvas.addEventListener('pointercancel', endDrag);
+canvas.addEventListener('wheel', (e) => { e.preventDefault(); cam.dist = Math.min(22, Math.max(6, cam.dist * Math.exp(e.deltaY * 0.001))); }, { passive:false });
+canvas.addEventListener('dblclick', () => burst());
+
+// ---------- lightning: many short arcs crawling over and dropping from the disc ----------
+const bolts = Array.from({ length: NBOLT }, () => ({ alive:false }));
+const rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a);
+
+// a point on the disc's skin; side = +1 top, -1 underside
+function skin(ang, r, side){
+  r = Math.min(RC * 0.97, Math.max(0.3, r));
+  const k = Math.sqrt(Math.max(0, 1 - (r / RC) * (r / RC)));
+  const gw = (r - 1.25) / 0.75, gs = r - 1.6;
+  const h = side > 0 ? HUP * (0.72 + 0.78 * Math.exp(-gw * gw)) : HDN * (0.90 + 0.50 * Math.exp(-gs * gs));
+  return [Math.cos(ang) * r, YC + side * k * h * 1.1, Math.sin(ang) * r];
+}
+
+const NVEIN = 0;   // long-lived veins are switched off: every bolt is a short strike
+function topY(x, z){
+  const r = Math.min(RC * 0.97, Math.max(0.3, Math.hypot(x, z)));
+  const k = Math.sqrt(Math.max(0, 1 - (r / RC) * (r / RC))), gw = (r - 1.25) / 0.75;
+  return YC + k * HUP * (0.72 + 0.78 * Math.exp(-gw * gw)) * 1.1;
+}
+
+// Fractal midpoint displacement along a bowed channel. On a flicker only the
+// two finest levels are re-rolled, so the bolt writhes in place instead of jumping.
+function buildPath(b, fresh){
+  const { start, end } = b;
+  const d = [end[0] - start[0], end[1] - start[1], end[2] - start[2]];
+  const len = Math.hypot(d[0], d[1], d[2]);
+  if (fresh){
+    b.off = Array.from({ length: MAIN + 1 }, () => [0, 0, 0]);
+    b.bow = [rnd(-1, 1) * len * 0.22, rnd(-1, 1) * len * 0.22, rnd(-1, 1) * len * 0.22];
+    b.forks = [3 + (Math.random() * 5 | 0), 8 + (Math.random() * 5 | 0)].map(k => ({
+      k, L: len * rnd(0.22, 0.45), dir: [rnd(-1, 1), rnd(-1, 1), rnd(-1, 1)] }));
+  }
+  const o = b.off;
+  let amp = len * 0.24;
+  for (let step = MAIN / 2, lvl = 0; step >= 1; step /= 2, lvl++){
+    if (fresh || lvl >= 2){
+      for (let i = step; i < MAIN; i += 2 * step){
+        const a = o[i - step], c = o[i + step];
+        o[i] = [(a[0] + c[0]) / 2 + rnd(-1, 1) * amp, (a[1] + c[1]) / 2 + rnd(-1, 1) * amp, (a[2] + c[2]) / 2 + rnd(-1, 1) * amp];
+      }
+    }
+    amp *= 0.56;
+  }
+  const pts = [];
+  for (let i = 0; i <= MAIN; i++){
+    const u = i / MAIN, bw = Math.sin(Math.PI * u);
+    pts.push([start[0] + d[0] * u + b.bow[0] * bw + o[i][0],
+              Math.max(0.02, start[1] + d[1] * u + b.bow[1] * bw + o[i][1]),
+              start[2] + d[2] * u + b.bow[2] * bw + o[i][2]]);
+  }
+  if (b.vein) pts.forEach(q => { q[1] = topY(q[0], q[2]) + 0.22; });   // veins lie on the dome
+  b.pts = pts;
+  // forks leave along the local direction of the channel, veering off and kinking
+  b.branches = b.forks.map(f => {
+    const a = pts[f.k], n = pts[f.k + 1];
+    let tg = [n[0] - a[0], n[1] - a[1], n[2] - a[2]];
+    const tl = Math.hypot(tg[0], tg[1], tg[2]) || 1;
+    let dir = [tg[0] / tl + f.dir[0] * 0.9, tg[1] / tl + f.dir[1] * 0.9, tg[2] / tl + f.dir[2] * 0.9];
+    const dl = Math.hypot(dir[0], dir[1], dir[2]) || 1; dir = dir.map(v => v / dl);
+    const out = [a], seg = f.L / BR, j = seg * 0.45;
+    for (let i = 1; i <= BR; i++){
+      const q = out[i - 1];
+      out.push([q[0] + dir[0] * seg + rnd(-1, 1) * j, Math.max(0.02, q[1] + dir[1] * seg + rnd(-1, 1) * j), q[2] + dir[2] * seg + rnd(-1, 1) * j]);
+    }
+    if (b.vein) out.forEach(q => { q[1] = topY(q[0], q[2]) + 0.22; });
+    return out;
+  });
+}
+
+// A vein: a fat, forked crack of fire that crawls out across the top of the storm,
+// smoulders for a few seconds, then dies back. Same channel the whole time.
+function spawnVein(slot){
+  const b = bolts[slot];
+  const ang = rnd(Math.PI * 2), a2 = ang + rnd(0.5, 1.1) * (Math.random() < 0.5 ? -1 : 1);
+  const r1 = RC * rnd(0.3, 0.55), r2 = RC * rnd(0.85, 1.0);
+  b.start = [Math.cos(ang) * r1, YC, Math.sin(ang) * r1];
+  b.end   = [Math.cos(a2) * r2, YC, Math.sin(a2) * r2];
+  b.vein = true; b.alive = true; b.age = 0; b.power = rnd(0.75, 1.0);
+  b.life = rnd(2.4, 4.2); b.grow = rnd(0.3, 0.5); b.ph = rnd(6.28); b.strokes = [];
+  buildPath(b, true);
+}
+function spawn(slot){
+  const b = bolts[slot];
+  b.vein = false;
+  const ang = rnd(Math.PI * 2), r = RC * Math.sqrt(rnd(0.04, 1)), kind = Math.random();
+  if (kind < 0.5){                      // crawl across the skin
+    const side = 1;
+    b.start = skin(ang, r, side);
+    b.end   = skin(ang + rnd(-0.55, 0.55) * (1.5 / (r + 0.6)), r + rnd(-1.0, 1.0), side);
+  } else if (kind < 0.82){              // drop from the underside into the lava
+    b.start = skin(ang, RC * rnd(0.8, 0.95), -1);
+    const rr = RC + rnd(0.3, 1.4), a2 = ang + rnd(-0.25, 0.25);
+    b.end   = [Math.cos(a2) * rr, 0.02, Math.sin(a2) * rr];
+  } else {                              // lash out from the rim
+    b.start = skin(ang, RC * 0.95, 1);
+    const rr = RC + rnd(0.5, 1.5), a2 = ang + rnd(-0.3, 0.3);
+    b.end   = [Math.cos(a2) * rr, YC + rnd(-0.9, 0.5), Math.sin(a2) * rr];
+  }
+  // Like a real strike: the channel shoots out, flashes, then the SAME channel
+  // re-fires once or twice, each stroke weaker, and it is gone. The shape never moves.
+  b.alive = true; b.age = 0; b.power = rnd(0.7, 1.25);
+  b.grow = rnd(0.025, 0.045);
+  b.strokes = [{ t: b.grow * 0.7, p: 1 }];
+  const extra = Math.random() < 0.65 ? (Math.random() < 0.4 ? 2 : 1) : 0;
+  for (let i = 0; i < extra; i++){
+    const prev = b.strokes[b.strokes.length - 1];
+    b.strokes.push({ t: prev.t + rnd(0.045, 0.085), p: prev.p * rnd(0.45, 0.8) });
+  }
+  b.life = b.strokes[b.strokes.length - 1].t + 0.11;
+  buildPath(b, true);
+}
+function burst(){
+  for (let i = NVEIN; i < NBOLT; i++) if (!bolts[i].alive || Math.random() < 0.5) spawn(i);
+}
+
+const ptsBuf = new Float32Array(NPT * 4), flash = new Float32Array(NFL * 4);
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+let spawnDebt = 0;
+const sheets = Array.from({ length: NSHEET }, () => ({ age: 1, life: 0, pos: [0, 0, 0] }));
+
+function updateBolts(dt, basis){
+  if (!paused){
+    spawnDebt += P.bolt * P.bolt * 4.5 * dt * rnd(0.3, 1.7);
+    while (spawnDebt >= 1){
+      spawnDebt -= 1;
+      const free = bolts.findIndex((b, i) => i >= NVEIN && !b.alive);
+      if (free >= 0) spawn(free);
+    }
+    for (let i = 0; i < NVEIN; i++) if (!bolts[i].alive && Math.random() < 0.55 * dt * Math.min(P.bolt, 1.5)) spawnVein(i);
+  }
+  ptsBuf.fill(0); flash.fill(0);
+  const proj = (p) => {
+    const v = [p[0] - basis.ro[0], p[1] - basis.ro[1], p[2] - basis.ro[2]];
+    const z = dot3(v, basis.fwd);
+    return [dot3(v, basis.right) * cam.focal / z, dot3(v, basis.up) * cam.focal / z, z];
+  };
+  // sheet lightning: no visible channel, just the inside of the cloud lighting up
+  sheets.forEach((sh, k) => {
+    if (!paused){
+      if (sh.age >= sh.life && Math.random() < 0.55 * P.bolt * dt){
+        const a = rnd(Math.PI * 2), r = RC * 0.8 * Math.sqrt(Math.random());
+        sh.pos = [Math.cos(a) * r, YC + rnd(-0.25, 0.3), Math.sin(a) * r];
+        sh.age = 0; sh.life = rnd(0.35, 0.7); sh.f1 = rnd(18, 30); sh.power = rnd(0.9, 2.0);
+      }
+      sh.age += dt;
+    }
+    if (sh.age < sh.life){
+      const u = sh.age / sh.life;
+      const I = sh.power * Math.pow(1 - u, 1.5) * (0.45 + 0.55 * Math.abs(Math.sin(sh.age * sh.f1))) * Math.min(1.3, 0.4 + 0.6 * P.bolt);
+      flash.set([sh.pos[0], sh.pos[1], sh.pos[2], I], (NBOLT + k) * 4);
+    }
+  });
+  bolts.forEach((b, bi) => {
+    if (!b.alive) return;
+    if (!paused){
+      b.age += dt;
+      if (b.age > b.life){ b.alive = false; return; }
+    }
+    // dim leader while the channel grows, then each stroke is a sharp flash with a fast decay
+    let env = 0.22 * Math.min(1, b.age / b.grow) * Math.exp(-Math.max(0, b.age - b.grow) / 0.05);
+    for (const st of b.strokes) if (b.age >= st.t) env += st.p * Math.exp(-(b.age - st.t) / 0.032);
+    if (b.vein){
+      const out = Math.min(1, Math.max(0, (b.life - b.age) / 0.8));
+      env = Math.min(1, b.age / 0.2) * out * out * (0.62 + 0.14 * Math.sin(b.age * 7.0 + b.ph) + 0.10 * Math.sin(b.age * 17.0 + b.ph * 2.0));
+    }
+    const fat = b.vein ? 1.9 : 1;
+    const I = Math.min(env, 1.3) * b.power * Math.min(1.4, 0.5 + P.bolt * 0.6);
+    const reach = Math.min(1, b.age / b.grow);                         // how far the tip has travelled
+    const mid = b.pts[MAIN >> 1];
+    flash.set([mid[0], mid[1], mid[2], b.vein ? I * 0.3 : I], bi * 4);
+    let si = bi * PTS;
+    const emit = (pts, scale, taper, from, span) => {
+      const pr = pts.map(proj);
+      for (let i = 0; i < pr.length; i++, si++){
+        const u = i / (pr.length - 1), A = pr[i], B = pr[i + 1];
+        const ok = B && A[2] > 0.3 && B[2] > 0.3 && from + u * span <= reach;   // last point of a chain carries intensity 0
+        const k = scale * (1 - taper * u);
+        ptsBuf.set([A[0], A[1], ok ? I * k : 0, 0.021 / Math.max(A[2], 0.3) * k * fat], si * 4);
+      }
+    };
+    emit(b.pts, 1, b.vein ? 0.3 : 0.45, 0, 1);
+    b.branches.forEach((br, k) => emit(br, b.vein ? 0.75 : 0.6, 0.6, b.forks[k].k / MAIN, 0.25));
+  });
+}
+
+// ---------- frame loop with adaptive resolution ----------
+let scale = Math.min(devicePixelRatio || 1, 1.25) * 0.8, frame = 0, last = performance.now(), ema = 16, since = 0, simT = 0;
+const fpsEl = document.getElementById('fps'), resEl = document.getElementById('res');
+function resize(){
+  const w = Math.max(2, Math.round(innerWidth * scale)), h = Math.max(2, Math.round(innerHeight * scale));
+  if (canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; }
+}
+addEventListener('resize', resize);
+
+function tick(now){
+  requestAnimationFrame(tick);
+  const rdt = Math.min(0.1, (now - last) / 1000); last = now;
+  ema += (rdt * 1000 - ema) * 0.06;
+  if (++since > 45){
+    since = 0;
+    const maxS = Math.min(devicePixelRatio || 1, 1.5);
+    if (ema > 24 && scale > 0.3) scale = Math.max(0.3, scale * 0.86);
+    else if (ema < 13 && scale < maxS) scale = Math.min(maxS, scale * 1.1);
+    fpsEl.textContent = Math.round(1000 / ema) + ' fps';
+    resEl.textContent = canvas.width + '×' + canvas.height;
+  }
+  resize();
+
+  const dt = paused ? 0 : rdt * (0.45 + 0.55 * P.fury);
+  simT += dt;
+  if (autoOrbit && !drag && !paused) cam.yaw += rdt * 0.05;
+
+  const target = [0, 1.25, 0];
+  const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+  const ro = [target[0] + cam.dist * cp * Math.sin(cam.yaw), target[1] + cam.dist * sp, target[2] + cam.dist * cp * Math.cos(cam.yaw)];
+  ro[1] = Math.max(0.25, ro[1]);
+  let fwd = [target[0] - ro[0], target[1] - ro[1], target[2] - ro[2]];
+  const fl = Math.hypot(...fwd); fwd = fwd.map(v => v / fl);
+  let right = [-fwd[2], 0, fwd[0]];                         // cross(fwd, worldUp)
+  const rl = Math.hypot(...right); right = right.map(v => v / rl);
+  const up = [right[1] * fwd[2] - right[2] * fwd[1], right[2] * fwd[0] - right[0] * fwd[2], right[0] * fwd[1] - right[1] * fwd[0]];
+
+  updateBolts(paused ? 0 : rdt, { ro, fwd, right, up });
+
+  const TP = 4.0, p1 = (simT / TP) % 1, p2 = (simT / TP + 0.5) % 1, w1 = 1 - Math.abs(2 * p1 - 1);
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  gl.uniform2f(loc.uRes, canvas.width, canvas.height);
+  gl.uniform1f(loc.uT, simT);
+  gl.uniform1f(loc.uFrame, paused ? 0 : (frame++ % 64));
+  gl.uniform3fv(loc.uRo, ro); gl.uniform3fv(loc.uFwd, fwd); gl.uniform3fv(loc.uRight, right); gl.uniform3fv(loc.uUp, up);
+  gl.uniform1f(loc.uFocal, cam.focal);
+  gl.uniform4f(loc.uPh, (p1 + 0.375) * TP, (p2 + 0.375) * TP, w1, 1 - w1);
+  gl.uniform1f(loc.uFury, 0.45 + 0.55 * P.fury);
+  gl.uniform1f(loc.uTwist, P.twist);
+  gl.uniform1f(loc.uDark, P.dark);
+  gl.uniform1f(loc.uSmoke, P.smoke);
+  gl.uniform1f(loc.uLava, P.lava);
+  gl.uniform1i(loc.uSteps, P.detail | 0);
+  gl.uniform4fv(loc.uFlash, flash); gl.uniform4fv(loc.uPts, ptsBuf);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+window.__strike = burst;
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
