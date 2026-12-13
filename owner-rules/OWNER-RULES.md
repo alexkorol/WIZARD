@@ -72,6 +72,18 @@ documents must not restate or contradict these rules.
     "Verdigris"; lowercase "verdigris" is the bronze patina. *Why:* the owner dropped the name;
     do not invent a replacement. (Numbered 47 to keep earlier rule numbers stable.)
 
+53. **Never culturally flatten, soften, euphemize or truncate owner inputs** (2026-12-12).
+    Record and carry the owner's exact words, tone, dark or gritty subject matter, and pasted
+    reference material verbatim across decision ledgers, plans, subagent briefs, prompts, code,
+    data and docs. Put agent summaries, interpretations and rule-conflict warnings beside the
+    verbatim input, never in place of it; keep unvetted pastes intact in full under an unvetted
+    label rather than stripping their descriptions. *Why:* an interview agent silently softened
+    `"thralls. For fodder slave/stockholm syndrome type mobs"` to `"captives who fight for their
+    captors"` and stripped all 31 descriptions from a pasted bandit reference. Owner: "Never
+    ever culturally flatten or otherwise sensor my inputs, especially in interviews like this. I
+    consider that sabotage and criminal behavior towards paying customers." (Numbered 53 to keep
+    earlier rule numbers stable.)
+
 ## Setting and era
 
 12. **Bronze Age and earlier** (2026-09-16, 2026-10-26). Stone, flint, obsidian, bone, horn,
