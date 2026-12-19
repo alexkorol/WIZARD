@@ -14,7 +14,7 @@ Open `index.html` directly in a browser.
 - Every seat is authored data (`assets/tree-data.js`, emitted by `scripts/author-tree.mjs`): 96 unique named seats across six spoke identities (STR class, DEX class, INT class, DEX/STR class, INT/DEX class, STR/INT class) and six themed wedges (Fire; Companions and Rites; Cold; Poison and Chaos; Projectiles and Lightning; Physical and Bleed). No procedurally generated content remains.
 - Named seat plan by ring: doorway smalls (1), first notables (2), masteries (3), notable belt (4), the Waist — Anchors plus jewel sockets (5), keystones (6), class milestones (7), the Signs — birthsign keystones, exactly one allocatable per character (8), deep notables plus a second socket set (9), gateways and frontier notables (10).
 - Passive nodes provide build effects such as weapon damage, wards, minion damage, evasion, recovery, marks, ailments, and hybrid bonuses.
-- The derived-stat panel now consumes the shared Verdigris stat engine and leads with Effective HP and DPS against the standard mixed-pack profile. Per-allocation deltas surface headline changes first.
+- The derived-stat panel now consumes the shared ARPG stat engine and leads with Effective HP and DPS against the standard mixed-pack profile. Per-allocation deltas surface headline changes first.
 - Passive hierarchy is geometric rather than random: inner notables, fixed axis masteries, ordered outer keystone seats, and rim gateways occupy repeatable ring roles.
 - Every node-to-node connection has two curved arc variants. Each arc has its own `STR`, `DEX`, and `INT` attribute mix.
 - Allocation flow: clicking or tapping an inactive allocatable node immediately spends the node and conduit points.

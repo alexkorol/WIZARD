@@ -1,6 +1,6 @@
 # Asset pipeline
 
-Verdigris asset intake: how owner-provided UI framepack art becomes a
+ARPG asset intake: how owner-provided UI framepack art becomes a
 validated, checksummed `wizard.framepack.v1` pack without manual filename
 surgery. Owned by the systems lane; the framepack contract itself is frozen
 in `docs/UI_FRAMEPACK_INTERFACE.md` and

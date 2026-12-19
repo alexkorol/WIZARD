@@ -1,6 +1,6 @@
-# Verdigris main-menu world
+# ARPG main-menu world
 
-An original real-time Three.js menu for **Verdigris**: a complete floating disc-world before iron, with oceans, island chains, mountain systems, rim waterfalls, auroral curtains, nebulae, and an endless abyss. The default **World** view presents the optimized Celestial Island mesh; the selectable **Island** view (`?view=crownlands`) keeps the closer composition around one island and its citadel. Menu actions provide prototype feedback rather than navigating into a game.
+An original real-time Three.js menu for the ARPG: a complete floating disc-world before iron, with oceans, island chains, mountain systems, rim waterfalls, auroral curtains, nebulae, and an endless abyss. The default **World** view presents the optimized Celestial Island mesh; the selectable **Island** view (`?view=crownlands`) keeps the closer composition around one island and its citadel. Menu actions provide prototype feedback rather than navigating into a game.
 
 ## Run locally
 

@@ -19,4 +19,4 @@ WIZARD keeps some historical experiments on disk so direct URLs and git history 
 ## Legacy / internal (not archive)
 
 - `tools/health_globe` — predecessor of Vessels of Life & Mana; no primary dashboard card.
-- `tools/pixelart`, `tools/slerp` — no active Verdigris workflow depends on them; not public cards.
+- `tools/pixelart`, `tools/slerp` — no active ARPG workflow depends on them; not public cards.

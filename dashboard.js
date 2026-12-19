@@ -1,4 +1,4 @@
-/* Verdigris Systems Laboratory dashboard — vanilla, static-site compatible. */
+/* Game Systems Laboratory dashboard — vanilla, static-site compatible. */
 (function () {
   var GROUP_ORDER = [
     { id: 'character-systems', title: 'Character Systems', blurb: 'Adjust HUD resources, edit passive trees, and inspect inventory systems.' },

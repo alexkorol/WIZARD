@@ -1,8 +1,8 @@
 # Vision
 
-WIZARD is the **Verdigris Systems Laboratory**.
+WIZARD is the **Game Systems Laboratory**.
 
-It stays a static, GitHub Pages-compatible dashboard. Modules are benches, not a monolithic client: each one should make an important Verdigris value inspectable, tunable, comparable, and exportable.
+It stays a static, GitHub Pages-compatible dashboard. Modules are benches, not a monolithic client: each one should make an important game-system value inspectable, tunable, comparable, and exportable.
 
 ## What good looks like
 

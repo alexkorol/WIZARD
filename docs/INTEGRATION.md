@@ -1,6 +1,6 @@
 # Integration contract
 
-Systems Bench (`tools/systems_bench`) plays a versioned fixture of generic events. It is not the production Verdigris network protocol.
+Systems Bench (`tools/systems_bench`) plays a versioned fixture of generic events. It is not the production ARPG network protocol.
 
 ## Event envelope
 

@@ -1,6 +1,6 @@
 # WIZARD — Game Systems Laboratory
 
-WIZARD is a static GitHub Pages dashboard of **Verdigris** calibration, authoring, presentation, and integration tools. It is not a game client.
+WIZARD is a static GitHub Pages dashboard with tools for calibrating, authoring, previewing, and integrating game systems. It is not a game client.
 
 **Live site:** [alexkorol.github.io/WIZARD](https://alexkorol.github.io/WIZARD/)
 
@@ -26,7 +26,7 @@ Cards on the dashboard come from the generated registry (`modules.json` / `modul
 | Arcane Lattice | `tools/arcane_lattice` | Spellcraft constraints |
 | Cartographer | `tools/cartographer` | Zone generation |
 | Mason — Terrain Tiles | `tools/mason` | Terrain autotile |
-| Verdigris World Presentation | `tools/verdigris_splash` | World presentation |
+| World Presentation | `tools/verdigris_splash` | World presentation |
 | Chronicles | `tools/rp_account_creator` | Chronicle meta |
 
 Health Globe is a legacy predecessor and is not a primary dashboard card. Archive experiments remain on disk and off the public surface; see [docs/ARCHIVE.md](docs/ARCHIVE.md).

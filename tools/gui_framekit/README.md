@@ -1,6 +1,6 @@
 # FrameKit
 
-FrameKit is WIZARD's reusable interface language for Verdigris, built from
+FrameKit is WIZARD's reusable interface design system for the ARPG, built from
 the generated marble-and-brass sheet art. It is static, dependency-free, and
 GitHub Pages-compatible.
 

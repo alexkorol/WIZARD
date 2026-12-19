@@ -1,4 +1,4 @@
-# Verdigris UI framepack interface
+# ARPG UI framepack interface
 
 Version 1 freezes the asset-swap seam for WIZARD UI frames. It does not
 choose final art direction. CSS/SVG placeholders and generated raster packs

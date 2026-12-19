@@ -1,7 +1,7 @@
 {
   "name": "wizard",
   "private": true,
-  "description": "WIZARD — Verdigris Systems Laboratory",
+  "description": "WIZARD — Game Systems Laboratory",
   "scripts": {
     "generate": "node scripts/wizard-lab.mjs generate",
     "verify": "node scripts/wizard-lab.mjs verify --full",

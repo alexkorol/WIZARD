@@ -112,7 +112,7 @@ clutter) and are bought with gold. Bench currencies cost gold in this demo.
 - Grid backpack (12×8) with pixel-accurate drag & drop, placement ghost, and
   collision checks — pointer events, works with touch
 - Paperdoll with 10 slots, swap-on-equip, and a live character sheet computed
-  from implicits + brands + bonds through the shared Verdigris stat engine
+  from implicits + brands + bonds through the shared ARPG stat engine
 - Crafting Bench bench that expands above the backpack: drag an item into the socket
   (or tap one while the bench is open) and apply currencies
 - Simulate fight loop: gold, XP, loot, currency finds, and a chronicle log
@@ -157,7 +157,7 @@ Item art resolves to `assets/{form}_{material}.png` per ASSET-BRIEF naming
 and falls back to inline SVG icons until the ChatGPT-Pro art run fills the
 files in.
 
-## Reuse notes (Verdigris / Delaford)
+## Reuse notes (ARPG / Delaford)
 
 The mechanics are isolated from the rendering:
 

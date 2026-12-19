@@ -1,10 +1,10 @@
-# Verdigris Systems Bench
+# Systems Bench
 
-Fixture playback bench for retained Verdigris integration seams. Select a
+Fixture playback bench for retained ARPG integrations. Select a
 versioned session, play / pause / step / reset it, inspect the raw event, and
 export the playhead plus target state.
 
-This is not the production Verdigris network protocol and does not run
+This is not the production ARPG network protocol and does not run
 authoritative gameplay simulation.
 
 ## Run

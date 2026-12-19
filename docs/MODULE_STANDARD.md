@@ -4,7 +4,7 @@ Every public or classified module declares itself with `tools/<slug>/wizard.modu
 
 ## Required fields
 
-schema version, stable `id`, `slug`, `title`, `description`, `status`, `visibility`, `category`, `group`, `launch`, `readme`, `moduleVersion`, `stateVersion`, Verdigris targets, capabilities, tags. `preview` is optional and must exist on disk when set.
+schema version, stable `id`, `slug`, `title`, `description`, `status`, `visibility`, `category`, `group`, `launch`, `readme`, `moduleVersion`, `stateVersion`, integration targets, capabilities, tags. `preview` is optional and must exist on disk when set.
 
 ## Honesty
 

@@ -13,9 +13,9 @@ const FULL = 'node scripts/wizard-lab.mjs verify --full';
 
 const ready = [
   {
-    id: 'WIZARD-SURGE-001', title: 'Research Verdigris UI framepack directions and prepare the correction round',
+    id: 'WIZARD-SURGE-001', title: 'Research ARPG UI framepack directions and prepare the correction round',
     route: 'ox-wizard-visual', topology: 'EXPLORATORY', packet: 'BOUNDED-DESIGN', ports: '8160-8169',
-    outcome: 'Create a source-linked visual audit and contact-sheet evidence for coherent Verdigris UI frame materials, corners, edges, and ornament density; evaluate OWNER-INPUT-001 output when available and prepare one batched correction packet without choosing final art direction.',
+    outcome: 'Create a source-linked visual audit and contact-sheet evidence for coherent ARPG UI frame materials, corners, edges, and ornament density; evaluate OWNER-INPUT-001 output when available and prepare one batched correction packet without choosing final art direction.',
     visible: 'The owner receives a concrete, comparable direction record and a ready-to-run correction round instead of prose-only taste discussion.',
     owned: ['docs/visual/FRAMEPACK_RESEARCH.md', 'docs/visual/OWNER_INPUT_CORRECTION_001.md', 'evidence/visual/framepack-research/**'],
     frozen: ['docs/UI_FRAMEPACK_INTERFACE.md v1', 'docs/OWNER_INPUT_PACKETS.md', 'OWNER-INPUT-001 is immutable; corrections go in the owned correction document'],
@@ -43,7 +43,7 @@ const ready = [
     id: 'WIZARD-SURGE-003', title: 'Implement placeholder CSS and SVG frames behind the stable swap interface',
     route: 'ox-wizard-visual', topology: 'INDEPENDENT', packet: 'BOUNDED-DESIGN', ports: '8160-8169',
     outcome: 'Implement neutral CSS/SVG panel, card, button, and inset placeholders using the frozen selectors, attributes, states, and public custom properties; loading no raster assets must remain a complete usable baseline.',
-    visible: 'A coherent Verdigris frame language becomes usable immediately while owner-generated raster art remains pending.',
+    visible: 'A coherent ARPG frame language becomes usable immediately while owner-generated raster art remains pending.',
     owned: ['shared/verdigris-frame.css', 'shared/verdigris-frame.js', 'assets/verdigris-ui/placeholders/**', 'tests/framepack-runtime.test.mjs', 'evidence/visual/framepack-placeholders/**'],
     frozen: ['docs/UI_FRAMEPACK_INTERFACE.md v1', 'schema/wizard.framepack.v1.schema.json', 'No module rollout in this packet.'],
     commands: ['node tests/framepack-contract.test.mjs', 'node tests/framepack-runtime.test.mjs', FULL],
@@ -95,7 +95,7 @@ const ready = [
     id: 'WIZARD-SURGE-007', title: 'Generalize Systems Bench fixtures and add an inventory-state session',
     route: 'ox-wizard-systems', topology: 'INDEPENDENT', packet: 'BOUNDED-DESIGN', ports: '8170-8179',
     outcome: 'Replace the resource-specific fixture assumptions with a small fixture catalog and add a versioned inventory-state session that can play, pause, step, reset, inspect, and export without embedding authoritative gameplay simulation.',
-    visible: 'The Systems Bench demonstrates a second real Verdigris seam beyond HUD resources.',
+    visible: 'The Systems Bench demonstrates a second ARPG integration beyond HUD resources.',
     owned: ['tools/systems_bench/**', 'tests/systems-bench-inventory.test.mjs', 'evidence/systems-bench-inventory/**'],
     forbidden: ['tools/rpg_inventory/**; drive a documented state envelope or inert preview adapter, do not rewrite VesselForge'],
     frozen: ['docs/INTEGRATION.md event envelope', 'resource-session.v1.json remains compatible', 'generic bench is not production netcode.'],
@@ -217,7 +217,7 @@ const successors = [
   ['018', 'Integrate Cartographer with the shared calibration adapter', 'WIZARD-SURGE-012 and 014 accepted', 'tools/cartographer/wizard-adapter.js, tools/cartographer/index.html, tools/cartographer/wizard.module.json plus generated registry', 'BOUNDED-DESIGN'],
   ['019', 'Integrate Mason Terrain Forge with the shared calibration adapter', 'WIZARD-SURGE-012 and 014 accepted', 'tools/mason/wizard-adapter.js, tools/mason/index.html, tools/mason/wizard.module.json plus generated registry', 'BOUNDED-DESIGN'],
   ['020', 'Integrate Vesselforge inventory with the shared calibration adapter', 'WIZARD-SURGE-007, 012, and 014 accepted', 'tools/rpg_inventory/wizard-adapter.js, integration hooks, manifest plus generated registry; item rules forbidden', 'ARCHITECTURE'],
-  ['021', 'Integrate Verdigris World Presentation with a read-mostly adapter', 'WIZARD-SURGE-012 and 014 accepted', 'tools/verdigris_splash/wizard-adapter.js, launch hook, manifest plus generated registry', 'BOUNDED-DESIGN'],
+  ['021', 'Integrate World Presentation with a read-mostly adapter', 'WIZARD-SURGE-012 and 014 accepted', 'tools/verdigris_splash/wizard-adapter.js, launch hook, manifest plus generated registry', 'BOUNDED-DESIGN'],
   ['022', 'Integrate Chronicles Houses and Scions with the shared adapter', 'WIZARD-SURGE-012 and 014 accepted', 'tools/rp_account_creator/wizard-adapter.js, launch hook, manifest plus generated registry', 'BOUNDED-DESIGN'],
   ['023', 'Integrate Arcane Lattice with the shared adapter without mechanic changes', 'PR #29 merged and WIZARD-SURGE-012/014 accepted', 'tools/arcane_lattice/wizard-adapter.js, launch hook, manifest plus generated registry; adjacency/path/instability/undo forbidden', 'BOUNDED-DESIGN'],
   ['024', 'Add zone-generation and annotation fixtures to Systems Bench', 'WIZARD-SURGE-007 and 014 accepted', 'tools/systems_bench fixtures and tests only', 'BOUNDED-DESIGN'],
@@ -404,7 +404,7 @@ SUMMARY:
 }
 
 const ownerInput = {
-  title: 'OWNER-INPUT-001: Verdigris UI framepack direction contact sheet',
+  title: 'OWNER-INPUT-001: ARPG UI framepack direction contact sheet',
   body: `# Decision required
 
 Choose the material and ornament direction for WIZARD's shared panel/card/button framepack. **Recommended:** restrained dark forged bronze with controlled verdigris oxidation, shallow hammered facets, narrow geometric edge bands, and sparse asymmetric tool marks. It fits the existing dark/gold laboratory shell while leaving module content dominant.

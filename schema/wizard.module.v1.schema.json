@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://alexkorol.github.io/WIZARD/schema/wizard.module.v1.schema.json",
   "title": "WIZARD module manifest",
-  "description": "Versioned declaration for a Verdigris Systems Laboratory module. Capabilities must be honest.",
+  "description": "Versioned declaration for a Game Systems Laboratory module. Capabilities must be honest.",
   "type": "object",
   "additionalProperties": false,
   "required": [

@@ -28,7 +28,7 @@ Default local run: `python -m http.server` from repo root.
 | `tools/arcane_lattice` | Arcane Lattice | **active** | card | dashboard | yes | none local on `gh-pages` | none |
 | `tools/cartographer` | Cartographer | **active** | card | dashboard | yes | `core/test.js` | none dedicated |
 | `tools/mason` | Mason Terrain Forge | **active** | card | dashboard | yes | `core/test.js` | none dedicated |
-| `tools/verdigris_splash` | Verdigris World Presentation | **active** | card | dashboard | yes | `validate.mjs` | world atlas assets, not a card thumb |
+| `tools/verdigris_splash` | World Presentation | **active** | card | dashboard | yes | `validate.mjs` | world atlas assets, not a card thumb |
 | `tools/rp_account_creator` | Chronicles: Houses & Scions | **active** | card | dashboard | **missing** | none | none |
 | `tools/health_globe` | Health Globe v1 | **legacy/reference** | card | no primary card; files kept | none | none | none |
 | `tools/pixelart` | Pixel Art Creator | **internal** | card | not a public card | yes | none | none |
@@ -38,7 +38,7 @@ Default local run: `python -m http.server` from repo root.
 | `tools/wordsphere` | WordSphere | **archive candidate** | card | absent | yes | none | none |
 | `tools/space_shooter` | Wireframe Space Shooter | **archive candidate** | card | absent | yes | none | none |
 | `tools/sokoban` | The Endless Descent | **archive candidate** | card | absent | yes | none | none |
-| `tools/systems_bench` | Verdigris Systems Bench | **planned (M6)** | — | dashboard | — | — | — |
+| `tools/systems_bench` | Systems Bench | **planned (M6)** | — | dashboard | — | — | — |
 
 ## Dependency map
 
@@ -63,7 +63,7 @@ Cross-module runtime coupling that must be preserved:
 - Geometric tree → item crafting system armoury unlocks via `localStorage['verdigris-bridge']`.
 - Inventory idle pointer contract asserted by `tools/performance.test.mjs`.
 
-Inspected and **not** depended on by any active Verdigris workflow:
+Inspected and **not** depended on by any active ARPG workflow:
 
 - `pixelart` — no imports from active modules.
 - `slerp` — no imports from active modules (space_shooter uses Three.js `Quaternion.slerp`, not this tool).
@@ -106,7 +106,7 @@ Direct module URLs must keep working. Archive files must not be deleted in this 
 - Branch `codex/arcane-lattice-1-0` / PR #29 (lattice 1.0 polish; not on this branch).
 - Physical deletion or relocation of archive candidates.
 - Rewriting item crafting system item rules, authored tree data, or lattice adjacency.
-- Embedding production Verdigris netcode.
+- Embedding production ARPG netcode.
 
 ## Milestone follow-through
 
