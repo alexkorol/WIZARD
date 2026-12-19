@@ -29,7 +29,7 @@ wishlist is obsolete; this tracks the new system.
 - [ ] Awakened keystone powers are descriptive only (no combat sim to apply them)
 - [ ] `window.confirm` for Reset (fine for a demo, replace with a modal in a game)
 
-## Ideas for the Verdigris / Delaford port
+## Ideas for the ARPG / Delaford port
 
 - [x] ~~Bond decay when equipped by a different character~~ — removed
       2026-11-09 (no class penalty on bonds)

@@ -38,7 +38,7 @@ the audited commit.
 - Inbound references: registry + docs only.
 - Decision: **TOMBSTONE after one release** — keep direct URL working
   through the current cycle, then serve a tombstone page linking to
-  `/`. Successor: none; falling-sand exploration has no active Verdigris
+  `/`. Successor: none; falling-sand exploration has no active ARPG
   consumer.
 - Risk: LOW. Smallest tree, zero coupling.
 

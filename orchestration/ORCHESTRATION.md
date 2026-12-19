@@ -16,9 +16,9 @@ Companion files: `STANDING-LOOP.md` (worker contract), `ACCEPTANCE.md`
 Optimize owner-visible, accepted progress per unit of wall time and
 cost — not agent utilization, tokens, commits, or coordination volume.
 
-WIZARD's standing objective: remain the Verdigris Systems Laboratory —
+WIZARD's standing objective: remain the Game Systems Laboratory —
 a static, GitHub Pages-compatible set of calibration, authoring,
-presentation, and integration benches that feed Verdigris.
+presentation, and integration benches that feed the ARPG.
 
 ## Deploy hazard (WIZARD-specific, read first)
 

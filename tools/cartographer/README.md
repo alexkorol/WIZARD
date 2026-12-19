@@ -50,7 +50,7 @@ then `expedition.js` from `core/`. No build step or new bitmap assets are requir
 
 See [research and visual observations](RESEARCH.md), [outdoor asset provenance](assets/OUTDOOR-PROVENANCE.md)
 and [limestone provenance](assets/PROVENANCE.md). New v4/v5 generators are currently
-JavaScript-only; native Verdigris parity has not been implemented for them.
+JavaScript-only; native ARPG parity has not been implemented for them.
 Earlier v3 seed output remains unchanged. Imports accept packet versions 2–5.
 The laboratory adapter capabilities remain undeclared: expedition JSON is not
 a WIZARD calibration envelope.

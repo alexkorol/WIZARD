@@ -9,7 +9,7 @@ A finite, pre-generated Sokoban campaign. The shipped page contains 24 frozen st
 - `game.js` handles play, undo, reset, stored-route hints, replay, progression, and local campaign records.
 - `index.html` loads `levels.js`, `runtime.js`, and `game.js`. It deliberately does not load `core.js`.
 
-Stages load immediately and behave identically on GitHub Pages or inside Verdigris. If the player leaves the stored proof branch, hints ask them to undo or reset instead of launching an expensive search.
+Stages load immediately and behave identically on GitHub Pages or inside the ARPG. If the player leaves the stored proof branch, hints ask them to undo or reset instead of launching an expensive search.
 
 ## Offline forge
 

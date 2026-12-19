@@ -1,6 +1,6 @@
 # item crafting system — Design Document
 
-A modular, engine-agnostic ARPG item system for Verdigris/Delaford-type games.
+A modular, engine-agnostic ARPG item system for games like the ARPG and Delaford.
 Bronze-age, low-power, low-fantasy: **copper is wealth, bronze is power,
 riveted mail is a rumor.**
 

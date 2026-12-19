@@ -64,4 +64,4 @@ authored `wizard_orbs` life/mana presentation), inventory cells →
 Per-submodule normalization packets will be cut from this audit's table;
 modules are ordered by fit (mason → rpg_inventory →
 geometric_skilltree → arcane_lattice → verdigris_splash). A C++ port
-planning packet for Verdigris follows once wave 1 is accepted.
+planning packet for the ARPG follows once wave 1 is accepted.

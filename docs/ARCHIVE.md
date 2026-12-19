@@ -1,6 +1,6 @@
 # Archive policy
 
-WIZARD keeps some historical experiments on disk so direct URLs and git history still work. They are not part of the Verdigris Systems Laboratory public surface.
+WIZARD keeps some historical experiments on disk so direct URLs and git history still work. They are not part of the Game Systems Laboratory public surface.
 
 ## Rules
 

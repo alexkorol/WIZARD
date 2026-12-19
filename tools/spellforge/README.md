@@ -16,7 +16,7 @@ Single-file WebGL2 laboratory for spell, aura, fire, atmosphere, item and HUD ef
 - `catalog.json`: every effect's id, set, category, stage, tags, notes, port note, parameters, variants and layer list, extracted from `index.html`.
 - `lib.glsl`: the shared GLSL library (hashes, shaping, noise, voronoi, hex-tiling, simplex, colour ramps, SDFs, sprite masks, lighting, ice material) as one file for porting.
 
-## Verdigris use
+## ARPG use
 
 The ARPG (Unity) ships `Resources/VFX/spellforge-catalog.json` built from `catalog.json`, maps its spells to Spell Effects Lab effect ids, and carries an HLSL port of `lib.glsl` as `Shaders/Spellforge.hlsl`. The ARPG set (Spark, Shock Nova, Frost Nova, Frozen Orb, Arctic Armour, Geyser, Spiralling hammers, Righteous Fire, Fireball Volley, Meteor, Grasping Vines, Tornado, Blade Vortex, Corpse Explosion) is the shortlist for the skills system.
 
