@@ -1,4 +1,4 @@
-# WIZARD — Verdigris Systems Laboratory
+# WIZARD — Game Systems Laboratory
 
 WIZARD is a static GitHub Pages dashboard of **Verdigris** calibration, authoring, presentation, and integration tools. It is not a game client.
 
