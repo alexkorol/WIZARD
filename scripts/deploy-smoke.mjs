@@ -211,7 +211,11 @@ async function inspectDeployment(options, attempt, log) {
 
     if (/\.(?:html?|js|json|css)$/i.test(resource.repoPath)) {
       const text = resource.body.toString('utf8');
-      for (const asset of extractReferencedAssets(text, entry.url, options.baseUrl)) {
+      // TREE_ART's pinned URLs are consumed as page image sources, not module imports.
+      const referenceBase = resource.repoPath === 'tools/geometric_skilltree/assets/art/tree-art.js'
+        ? new URL('../../index.html', entry.url)
+        : entry.url;
+      for (const asset of extractReferencedAssets(text, referenceBase, options.baseUrl)) {
         enqueue(asset.url.href, entry.url, asset.pinned ? 'cache-pinned-asset' : 'shared-asset');
         if (asset.shared) enqueue(asset.url.href, entry.url, 'shared-asset');
       }
